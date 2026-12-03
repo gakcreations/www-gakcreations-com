@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { supabase } from "@/integrations/supabase/client";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import {
   DEFAULT_SEO_DESCRIPTION,
@@ -190,6 +191,18 @@ function RootComponent() {
   useEffect(() => {
     initializeAnalytics();
   }, []);
+
+  // One listener for sign-in changes: re-run page guards, and refresh cached
+  // data except on sign-out (the sign-out handler clears it first).
+  const router = useRouter();
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
 
   useEffect(() => {
     initializeAnalytics();

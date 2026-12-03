@@ -10,10 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as ArchitecturalArtPrintsRouteImport } from './routes/architectural-art-prints'
 import { Route as ArtGiftsForArchitectsRouteImport } from './routes/art-gifts-for-architects'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BedroomWallArtRouteImport } from './routes/bedroom-wall-art'
 import { Route as CoastalWallArtRouteImport } from './routes/coastal-wall-art'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -32,16 +34,22 @@ import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TravelCollagePrintsRouteImport } from './routes/travel-collage-prints'
+import { Route as AuthenticatedPhotoStudioRouteImport } from './routes/_authenticated/photo-studio'
 import { Route as ArtworkIndexRouteImport } from './routes/artwork.index'
 import { Route as ArtworkSlugRouteImport } from './routes/artwork.$slug'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
+import { Route as ApiStudioEnhanceRouteImport } from './routes/api/studio/enhance'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -62,6 +70,11 @@ const ArchitecturalArtPrintsRoute = ArchitecturalArtPrintsRouteImport.update({
 const ArtGiftsForArchitectsRoute = ArtGiftsForArchitectsRouteImport.update({
   id: '/art-gifts-for-architects',
   path: '/art-gifts-for-architects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BedroomWallArtRoute = BedroomWallArtRouteImport.update({
@@ -154,6 +167,12 @@ const TravelCollagePrintsRoute = TravelCollagePrintsRouteImport.update({
   path: '/travel-collage-prints',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedPhotoStudioRoute =
+  AuthenticatedPhotoStudioRouteImport.update({
+    id: '/photo-studio',
+    path: '/photo-studio',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ArtworkIndexRoute = ArtworkIndexRouteImport.update({
   id: '/artwork/',
   path: '/artwork/',
@@ -184,6 +203,11 @@ const JournalSlugRoute = JournalSlugRouteImport.update({
   path: '/journal/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStudioEnhanceRoute = ApiStudioEnhanceRouteImport.update({
+  id: '/api/studio/enhance',
+  path: '/api/studio/enhance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -191,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/accessibility': typeof AccessibilityRoute
   '/architectural-art-prints': typeof ArchitecturalArtPrintsRoute
   '/art-gifts-for-architects': typeof ArtGiftsForArchitectsRoute
+  '/auth': typeof AuthRoute
   '/bedroom-wall-art': typeof BedroomWallArtRoute
   '/coastal-wall-art': typeof CoastalWallArtRoute
   '/contact': typeof ContactRoute
@@ -209,12 +234,14 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/travel-collage-prints': typeof TravelCollagePrintsRoute
+  '/photo-studio': typeof AuthenticatedPhotoStudioRoute
   '/artwork/$slug': typeof ArtworkSlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/artwork/': typeof ArtworkIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/studio/enhance': typeof ApiStudioEnhanceRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -222,6 +249,7 @@ export interface FileRoutesByTo {
   '/accessibility': typeof AccessibilityRoute
   '/architectural-art-prints': typeof ArchitecturalArtPrintsRoute
   '/art-gifts-for-architects': typeof ArtGiftsForArchitectsRoute
+  '/auth': typeof AuthRoute
   '/bedroom-wall-art': typeof BedroomWallArtRoute
   '/coastal-wall-art': typeof CoastalWallArtRoute
   '/contact': typeof ContactRoute
@@ -240,20 +268,24 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/travel-collage-prints': typeof TravelCollagePrintsRoute
+  '/photo-studio': typeof AuthenticatedPhotoStudioRoute
   '/artwork/$slug': typeof ArtworkSlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/artwork': typeof ArtworkIndexRoute
   '/collections': typeof CollectionsIndexRoute
   '/journal': typeof JournalIndexRoute
+  '/api/studio/enhance': typeof ApiStudioEnhanceRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/architectural-art-prints': typeof ArchitecturalArtPrintsRoute
   '/art-gifts-for-architects': typeof ArtGiftsForArchitectsRoute
+  '/auth': typeof AuthRoute
   '/bedroom-wall-art': typeof BedroomWallArtRoute
   '/coastal-wall-art': typeof CoastalWallArtRoute
   '/contact': typeof ContactRoute
@@ -272,12 +304,14 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/travel-collage-prints': typeof TravelCollagePrintsRoute
+  '/_authenticated/photo-studio': typeof AuthenticatedPhotoStudioRoute
   '/artwork/$slug': typeof ArtworkSlugRoute
   '/collections/$slug': typeof CollectionsSlugRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/artwork/': typeof ArtworkIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/studio/enhance': typeof ApiStudioEnhanceRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -287,6 +321,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/architectural-art-prints'
     | '/art-gifts-for-architects'
+    | '/auth'
     | '/bedroom-wall-art'
     | '/coastal-wall-art'
     | '/contact'
@@ -305,12 +340,14 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/travel-collage-prints'
+    | '/photo-studio'
     | '/artwork/$slug'
     | '/collections/$slug'
     | '/journal/$slug'
     | '/artwork/'
     | '/collections/'
     | '/journal/'
+    | '/api/studio/enhance'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -318,6 +355,7 @@ export interface FileRouteTypes {
     | '/accessibility'
     | '/architectural-art-prints'
     | '/art-gifts-for-architects'
+    | '/auth'
     | '/bedroom-wall-art'
     | '/coastal-wall-art'
     | '/contact'
@@ -336,19 +374,23 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/travel-collage-prints'
+    | '/photo-studio'
     | '/artwork/$slug'
     | '/collections/$slug'
     | '/journal/$slug'
     | '/artwork'
     | '/collections'
     | '/journal'
+    | '/api/studio/enhance'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
     | '/accessibility'
     | '/architectural-art-prints'
     | '/art-gifts-for-architects'
+    | '/auth'
     | '/bedroom-wall-art'
     | '/coastal-wall-art'
     | '/contact'
@@ -367,20 +409,24 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/travel-collage-prints'
+    | '/_authenticated/photo-studio'
     | '/artwork/$slug'
     | '/collections/$slug'
     | '/journal/$slug'
     | '/artwork/'
     | '/collections/'
     | '/journal/'
+    | '/api/studio/enhance'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
   ArchitecturalArtPrintsRoute: typeof ArchitecturalArtPrintsRoute
   ArtGiftsForArchitectsRoute: typeof ArtGiftsForArchitectsRoute
+  AuthRoute: typeof AuthRoute
   BedroomWallArtRoute: typeof BedroomWallArtRoute
   CoastalWallArtRoute: typeof CoastalWallArtRoute
   ContactRoute: typeof ContactRoute
@@ -405,6 +451,7 @@ export interface RootRouteChildren {
   ArtworkIndexRoute: typeof ArtworkIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
   JournalIndexRoute: typeof JournalIndexRoute
+  ApiStudioEnhanceRoute: typeof ApiStudioEnhanceRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -414,6 +461,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -442,6 +496,13 @@ declare module '@tanstack/react-router' {
       path: '/art-gifts-for-architects'
       fullPath: '/art-gifts-for-architects'
       preLoaderRoute: typeof ArtGiftsForArchitectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bedroom-wall-art': {
@@ -570,6 +631,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TravelCollagePrintsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/photo-studio': {
+      id: '/_authenticated/photo-studio'
+      path: '/photo-studio'
+      fullPath: '/photo-studio'
+      preLoaderRoute: typeof AuthenticatedPhotoStudioRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/artwork/': {
       id: '/artwork/'
       path: '/artwork'
@@ -612,15 +680,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/studio/enhance': {
+      id: '/api/studio/enhance'
+      path: '/api/studio/enhance'
+      fullPath: '/api/studio/enhance'
+      preLoaderRoute: typeof ApiStudioEnhanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedPhotoStudioRoute: typeof AuthenticatedPhotoStudioRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedPhotoStudioRoute: AuthenticatedPhotoStudioRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
   ArchitecturalArtPrintsRoute: ArchitecturalArtPrintsRoute,
   ArtGiftsForArchitectsRoute: ArtGiftsForArchitectsRoute,
+  AuthRoute: AuthRoute,
   BedroomWallArtRoute: BedroomWallArtRoute,
   CoastalWallArtRoute: CoastalWallArtRoute,
   ContactRoute: ContactRoute,
@@ -645,6 +733,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArtworkIndexRoute: ArtworkIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
   JournalIndexRoute: JournalIndexRoute,
+  ApiStudioEnhanceRoute: ApiStudioEnhanceRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
