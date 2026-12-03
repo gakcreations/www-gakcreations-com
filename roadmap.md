@@ -35,4 +35,4 @@ Blocked on owner (outside the site):
 # Photo studio for listing photos (2026-12-03)
 - [x] Private owner page to upload listing photos; AI Gateway cleans background and lighting in three showroom looks; results saved and downloadable (owner confirmed: download).
 - [x] Pick pictures already on the website instead of uploading them again.
-- [ ] Give the owner's Google email access (waits on the owner telling us which email they sign in with).
+- [x] Give the owner's chosen Google account access; owner access is assigned on first verified sign-in.
