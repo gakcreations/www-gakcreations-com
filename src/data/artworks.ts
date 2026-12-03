@@ -42,6 +42,8 @@ export interface Artwork {
   listingFeatures?: string[];
   /** Shared key for different shop editions (framed, mounted, canvas) of one artwork. */
   artworkGroup?: string;
+  /** What the listing is; blankets and mugs are not wall art and are labelled differently. */
+  productKind?: "wall-art" | "blanket" | "mug";
   /** Other artwork slugs shown as companion pieces. */
   related: string[];
 
@@ -54,6 +56,7 @@ const FUERTEVENTURA = "/images/Fuerteventura Chapel.jpg";
 const BOAT = "/images/The Boat That Dreams Of Sea.jpg";
 
 import { shopAdditions } from "./artworks-shop-2026-12";
+import { catalogAdditions } from "./artworks-shop-catalog";
 
 export const artworks: Artwork[] = [
   {
@@ -89,6 +92,7 @@ export const artworks: Artwork[] = [
       "Frame it in narrow natural oak or matte black with an off-white mount of 5–7 cm. Hung opposite the Guggenheim Bilbao collage it makes a nine-century argument about how mass meets light.",
     ],
     collections: ["architecture", "travel", "gaudi-and-modern-landmarks"],
+    artworkGroup: "abbaye-aux-dames-courtyard",
     related: ["guggenheim-museum-bilbao", "church-of-san-juan-bautista-de-banos"],
   },
   {
@@ -124,6 +128,7 @@ export const artworks: Artwork[] = [
       "Because the collage passages read as metallic, avoid glossy glazing — matte or museum glass keeps the tonal shift working. A simple black or white frame with a wide mount suits it best.",
     ],
     collections: ["gaudi-and-modern-landmarks", "architecture", "travel"],
+    artworkGroup: "guggenheim-bilbao-collage",
     related: ["abbaye-aux-dames-saintes", "church-of-san-juan-bautista-de-banos"],
   },
   {
@@ -159,6 +164,7 @@ export const artworks: Artwork[] = [
       "It sits particularly well against clay, olive, deep green or plain white walls. Use a wide mount so the torn edges have room to do their work.",
     ],
     collections: ["travel", "architecture"],
+    artworkGroup: "basilica-de-san-juan-de-banos",
     related: ["abbaye-aux-dames-saintes", "volcanic-landscape-fuerteventura"],
   },
   {
@@ -986,6 +992,7 @@ export const artworks: Artwork[] = [
     related: ["symphony-of-waves-framed", "symphony-of-waves"],
   },
   ...shopAdditions,
+  ...catalogAdditions,
 ];
 
 

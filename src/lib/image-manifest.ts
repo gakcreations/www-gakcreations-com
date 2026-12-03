@@ -1,4 +1,6 @@
 // AUTO-GENERATED responsive image manifest. Do not edit by hand.
+import { catalogImageSlugs } from "../data/artworks-shop-catalog";
+
 export interface ImageVariant { w: number; webp: string; jpg: string }
 export interface ImageEntry { width: number; height: number; variants: ImageVariant[] }
 
@@ -624,3 +626,21 @@ export const imageManifest: Record<string, ImageEntry> = {
   ]
 },
 };
+
+/**
+ * Catalogue listings (src/data/artworks-shop-catalog.ts) all share one image
+ * layout — a 1200px square with 480 and 800 variants — so their entries are
+ * derived here instead of being written out one by one.
+ */
+for (const slug of catalogImageSlugs) {
+  const base = `/images/optimized/printify-${slug}`;
+  imageManifest[`/images/printify/${slug}.jpg`] = {
+    width: 1200,
+    height: 1200,
+    variants: [
+      { w: 480, webp: `${base}-480.webp`, jpg: `${base}-480.jpg` },
+      { w: 800, webp: `${base}-800.webp`, jpg: `${base}-800.jpg` },
+      { w: 1200, webp: `${base}-1200.webp`, jpg: `/images/printify/${slug}.jpg` },
+    ],
+  };
+}

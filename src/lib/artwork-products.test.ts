@@ -4,6 +4,7 @@ import { getArtwork, homepageFeaturedArtworks, HOMEPAGE_FEATURED_SLUGS, otherEdi
 import { filterArtworks } from "./artwork-search";
 import { buildLlmsTxt } from "../routes/llms[.]txt";
 import { productNode } from "./seo";
+import { imageManifest } from "./image-manifest";
 
 describe("listing-specific product material", () => {
   test("the waves canvas listing remains canvas in Product data", () => {
@@ -79,7 +80,7 @@ describe("other editions cross-sell", () => {
   });
 
   test("drawings without a listing have no editions", () => {
-    const a = getArtwork("abbaye-aux-dames-saintes");
+    const a = getArtwork("volcanic-landscape-fuerteventura");
     if (!a) throw new Error("Missing drawing");
     assert.deepEqual(otherEditions(a), []);
   });
@@ -98,13 +99,13 @@ describe("artwork search and filters", () => {
 
   test("the canvas filter returns only canvas listings", () => {
     const found = filterArtworks(artworks, { format: "canvas" });
-    assert.equal(found.length, 10);
+    assert.equal(found.length, 25);
     assert.ok(found.every((a) => /canvas/i.test(a.printMaterial ?? "")));
   });
 
-  test("'bahamas' and 'caribbean' find the twelve Bahamas listings", () => {
-    assert.equal(filterArtworks(artworks, { q: "bahamas" }).length, 12);
-    assert.equal(filterArtworks(artworks, { q: "caribbean" }).length, 12);
+  test("'bahamas' and 'caribbean' find the same Bahamas listings", () => {
+    assert.equal(filterArtworks(artworks, { q: "bahamas" }).length, 39);
+    assert.equal(filterArtworks(artworks, { q: "caribbean" }).length, 39);
   });
 
   test("the enquiry filter returns the five drawings not in the shop", () => {
@@ -115,7 +116,7 @@ describe("artwork search and filters", () => {
 describe("AI summary (llms.txt)", () => {
   test("lists every shop print with USD prices and makes no museum-grade claim", () => {
     const txt = buildLlmsTxt();
-    assert.match(txt, /43 prints are listed in the shop, priced from \$23\.94 to \$165\.83/);
+    assert.match(txt, /199 prints are listed in the shop, priced from \$10\.15 to \$165\.83/);
     assert.doesNotMatch(txt, /museum-grade|€/i);
   });
 });
@@ -131,12 +132,34 @@ describe("shop prices", () => {
     assert.equal(erosion?.listingPrice, "321.85");
   });
 
-  test("all 43 shop listings have unique SKUs, pages and listing links", () => {
+  test("all 199 shop listings have unique SKUs, pages, titles, pictures and listing links", () => {
     const listed = artworks.filter((a) => a.productPath);
-    assert.equal(listed.length, 43);
-    for (const key of ["sku", "slug", "productPath"] as const) {
-      assert.equal(new Set(listed.map((a) => a[key])).size, 43, `duplicate ${key}`);
+    assert.equal(listed.length, 199);
+    for (const key of ["sku", "slug", "productPath", "title", "seoTitle", "image"] as const) {
+      assert.equal(new Set(listed.map((a) => a[key])).size, 199, `duplicate ${key}`);
     }
+  });
+
+  test("every listing has its picture, sizes and search-result text within length limits", () => {
+    for (const a of artworks.filter((x) => x.productPath)) {
+      assert.ok(imageManifest[a.image], `${a.slug} has no picture`);
+      assert.ok(a.seoTitle.length <= 60, `${a.slug} title too long`);
+      assert.ok(a.seoDescription.length <= 160, `${a.slug} description too long`);
+    }
+  });
+
+  test("blankets and mugs are not filed as prints", () => {
+    const home = filterArtworks(artworks, { format: "home" });
+    assert.equal(home.length, 5);
+    assert.ok(home.every((a) => a.productKind === "blanket" || a.productKind === "mug"));
+    assert.equal(getArtwork("whispers-beneath-the-ash-mug")?.price, "10.15");
+  });
+
+  test("a drawing that now has shop listings points to them", () => {
+    const a = getArtwork("abbaye-aux-dames-saintes");
+    if (!a) throw new Error("Missing drawing");
+    assert.equal(otherEditions(a).length, 3);
+    assert.ok(otherEditions(a).every((e) => e.productPath));
   });
 
   test("US-only listings say so", () => {

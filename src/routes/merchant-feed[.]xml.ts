@@ -8,6 +8,12 @@ import { SITE_URL } from "@/lib/site";
 const GOOGLE_CATEGORY =
   "Home & Garden > Decor > Artwork > Posters, Prints, & Visual Artwork";
 
+/** Listings that are not wall art need their own Google category and wording. */
+const OTHER_KINDS = {
+  blanket: { category: "Home & Garden > Linens & Bedding > Bedding > Blankets", type: "Home Textiles > Blankets" },
+  mug: { category: "Home & Garden > Kitchen & Dining > Tableware > Drinkware > Mugs", type: "Drinkware > Mugs" },
+} as const;
+
 function xmlEscape(value: string) {
   return value
     .replace(/&/g, "&amp;")
@@ -36,11 +42,16 @@ export const Route = createFileRoute("/merchant-feed.xml")({
         const items = artworks
           .filter((a) => a.productPath && a.price && a.priceCurrency)
           .map((a) => {
-            const description = `${a.description} ${a.medium} artwork of ${a.place} by ${ARTIST_NAME}, reproduced as a made-to-order fine art print.`;
+            const other = a.productKind === "blanket" || a.productKind === "mug" ? OTHER_KINDS[a.productKind] : null;
+            // Catalogue listings name their own edition, so their title and description are used as written.
+            const description = a.productKind
+              ? `${a.description} Artwork by ${ARTIST_NAME}, made to order.`
+              : `${a.description} ${a.medium} artwork of ${a.place} by ${ARTIST_NAME}, reproduced as a made-to-order fine art print.`;
+            const title = a.productKind ? a.title : `${a.title} — Fine Art Print`;
             return [
               `    <item>`,
               `      <g:id>${xmlEscape(a.sku)}</g:id>`,
-              `      <g:title>${xmlEscape(`${a.title} — Fine Art Print`)}</g:title>`,
+              `      <g:title>${xmlEscape(title)}</g:title>`,
               `      <g:description>${xmlEscape(description)}</g:description>`,
               `      <g:link>${xmlEscape(`${SHOP_URL}${a.productPath}`)}</g:link>`,
               `      <g:image_link>${xmlEscape(imageUrl(a.image))}</g:image_link>`,
@@ -49,8 +60,8 @@ export const Route = createFileRoute("/merchant-feed.xml")({
               `      <g:price>${a.listingPrice ?? a.price} ${a.priceCurrency}</g:price>`,
               `      <g:brand>${xmlEscape(SITE_NAME)}</g:brand>`,
               `      <g:identifier_exists>no</g:identifier_exists>`,
-              `      <g:google_product_category>${xmlEscape(GOOGLE_CATEGORY)}</g:google_product_category>`,
-              `      <g:product_type>${xmlEscape(`Art Prints > ${a.medium}`)}</g:product_type>`,
+              `      <g:google_product_category>${xmlEscape(other?.category ?? GOOGLE_CATEGORY)}</g:google_product_category>`,
+              `      <g:product_type>${xmlEscape(other?.type ?? `Art Prints > ${a.medium}`)}</g:product_type>`,
               `      <g:custom_label_0>${xmlEscape(a.place)}</g:custom_label_0>`,
               `    </item>`,
             ].join("\n");

@@ -6,6 +6,7 @@ export const FORMAT_FILTERS = [
   { value: "mounted", label: "Mounted (passepartout)" },
   { value: "canvas", label: "Canvas" },
   { value: "print", label: "Unframed print" },
+  { value: "home", label: "Blankets & mugs" },
   { value: "enquire", label: "Ask about a print" },
 ] as const;
 
@@ -95,6 +96,7 @@ function haystack(a: Artwork) {
 export function formatOf(a: Pick<Artwork, "productPath" | "productFormat">): FormatFilter {
   if (!a.productPath) return "enquire";
   const f = normalise(a.productFormat ?? "");
+  if (f.includes("blanket") || f.includes("mug")) return "home";
   if (f.includes("canvas")) return "canvas";
   if (f.includes("passepartout") || f.includes("mount")) return "mounted";
   if (f.includes("framed")) return "framed";

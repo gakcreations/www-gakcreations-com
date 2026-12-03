@@ -129,11 +129,17 @@ function ArtworkPage() {
       : sizes[0];
   // For drawings without a shop listing, offer prints from the same
   // collections that can be bought today.
+  // Shop editions of this same drawing come first.
   const buyableAlternatives = isListed
     ? []
-    : buyableArtworks()
-        .filter((b) => b.collections.some((c) => a.collections.includes(c)))
-        .slice(0, 3);
+    : [
+        ...editions,
+        ...buyableArtworks().filter(
+          (b) => !editions.includes(b) && b.collections.some((c) => a.collections.includes(c)),
+        ),
+      ].slice(0, 3);
+  const noun = a.productKind === "blanket" ? "blanket" : a.productKind === "mug" ? "mug" : "print";
+  const isWallArt = noun === "print";
   const enquiryHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Print enquiry: ${a.title}`)}`;
 
   return (
@@ -205,12 +211,12 @@ function ArtworkPage() {
                 {isListed ? (
                 <div className="mt-10 border border-ink/20 bg-paper-warm p-6">
                   <p className="text-[0.65rem] uppercase tracking-[0.25em] text-ink-soft">
-                    Made-to-order fine art print
+                    {isWallArt ? "Made-to-order fine art print" : `Made-to-order ${noun}`}
                   </p>
                   <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-soft">
                     {a.productFormat ? <>
                       <li>· {a.productFormat}</li>
-                      <li>· Printed on {a.printMaterial?.toLowerCase()}</li>
+                      <li>· {isWallArt ? "Printed on" : "Material:"} {a.printMaterial?.toLowerCase()}</li>
                       <li>· {sizeSummary ? `Sizes: ${sizeSummary}` : "Available sizes are shown in this print’s shop listing"}</li>
                     </> : <>
                       <li>· Size, paper and frame options are shown in this print’s shop listing</li>
@@ -234,7 +240,7 @@ function ArtworkPage() {
                     onClick={() => trackPrintifyClick({ slug: a.slug, title: a.title, productPath: a.productPath })}
                     className="mt-6 inline-flex w-full items-center justify-center gap-3 bg-ink px-7 py-4 text-sm font-medium uppercase tracking-[0.2em] text-paper transition hover:bg-ink-soft"
                   >
-                    Buy this print <span>→</span>
+                    Buy this {noun} <span>→</span>
                   </a>
                   <p className="mt-4 text-xs leading-relaxed text-ink-soft">
                     {a.price ? "Final price depends on the selected size and frame. " : "Prices and sizes are shown in the shop. "}
@@ -276,8 +282,9 @@ function ArtworkPage() {
                     From the sketchbook archive
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-                    This drawing is not listed in the shop yet. Email the studio to ask about a print of
-                    it, and you will hear back about sizes and availability.
+                    {editions.length > 0
+                      ? "This drawing is sold in the shop in the editions listed below. For anything else, email the studio and you will hear back about sizes and availability."
+                      : "This drawing is not listed in the shop yet. Email the studio to ask about a print of it, and you will hear back about sizes and availability."}
                   </p>
                   <a
                     href={enquiryHref}
@@ -353,7 +360,7 @@ function ArtworkPage() {
                   <p key={i}>{p}</p>
                 ))}
                 <h3 className="pt-4 font-display text-2xl text-ink md:text-3xl">
-                  Where this print hangs well
+                  {isWallArt ? "Where this print hangs well" : `Where this ${noun} belongs`}
                 </h3>
                 {a.hanging.map((p, i) => (
                   <p key={`h-${i}`}>{p}</p>

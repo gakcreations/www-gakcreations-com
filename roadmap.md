@@ -22,3 +22,8 @@ Blocked on owner (outside the site):
 - [x] Add the 27 newest shop listings (Bahamas, Barcelona, Rome, Fuerteventura maps) as artwork pages with keywords, Product data, images and feed entries.
 - [x] New Bahamas collection; shop prints listed on every collection page.
 - [x] Correct "From" prices on the 16 earlier listings (lowest variant) while the Google feed keeps each listing's opening price.
+
+# All shop products on the website (2026-12-03)
+- [x] Add the 156 remaining in-stock, distinct shop listings (France, Saintes, Lanzarote, Bahamas, Gaudí, collages, blankets, mug) with pictures, prices, sizes, Product data and Google feed entries — 199 listings on the site.
+- [x] Three sketchbook drawings (Abbaye aux Dames, Guggenheim Bilbao, San Juan de Baños) now point to their shop editions.
+- [ ] Owner to confirm: one page per repeated listing (30 copies skipped) and leaving out 25 sold-out listings.

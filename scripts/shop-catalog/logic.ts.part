@@ -1,0 +1,206 @@
+
+type Kind = "framed" | "canvas" | "mounted" | "poster" | "blanket" | "mug";
+
+const ARTIST = "Gerald Allen Knowles";
+
+const kindOf = (format: string): Kind =>
+  /blanket/i.test(format)
+    ? "blanket"
+    : /mug/i.test(format)
+      ? "mug"
+      : /canvas/i.test(format)
+        ? "canvas"
+        : /passepartout/i.test(format)
+          ? "mounted"
+          : /^Framed/.test(format)
+            ? "framed"
+            : "poster";
+
+const ALT_LEAD: Record<Kind, string> = {
+  framed: "Framed art print of",
+  canvas: "Canvas print of",
+  mounted: "Mounted fine art print of",
+  poster: "Art print of",
+  blanket: "Fleece blanket printed with",
+  mug: "Coffee mug printed with",
+};
+
+const KIND_KEYWORD: Record<Kind, string> = {
+  framed: "framed wall art",
+  canvas: "canvas wall art",
+  mounted: "mounted fine art print",
+  poster: "poster print",
+  blanket: "art throw blanket",
+  mug: "art coffee mug",
+};
+
+const HANGING: Record<Kind, string> = {
+  framed:
+    "Arrives framed, so it can go straight onto a hallway, study or living-room wall. The smaller sizes suit a shelf or a gallery wall; the larger ones can hold a wall on their own.",
+  canvas:
+    "A canvas has no glass, so it stays readable opposite a window. Hang the larger sizes above a sofa or bed, the smaller ones in a hallway or reading corner.",
+  mounted:
+    "The mount is ready for a standard frame of your choice, which makes it an easy gift. It suits a desk wall, a bedroom or a small group of mounted prints.",
+  poster:
+    "Sent unframed, so you choose the frame. The smaller sizes work on a gallery wall; the larger ones can anchor a living room or office.",
+  blanket: "Made for a sofa, a reading chair or the end of a bed rather than a wall.",
+  mug: "For a desk, a kitchen shelf or a small gift for someone who likes quiet mornings.",
+};
+
+/** One sentence of context shared by every artwork in a series. */
+const SERIES: Record<string, { note: string; keyword: string }> = {
+  france: {
+    note: "It belongs to a group of French sketchbook pieces — Paris squares and museums, Loire châteaux and villages of the south — many of them drawn straight onto pages of old French books.",
+    keyword: "French architecture sketch",
+  },
+  saintes: {
+    note: "It is one of a group of Saintes drawings — the abbey, the Roman arch, the amphitheatre and the town’s great churches — each drawn more than once on different papers and washes.",
+    keyword: "Saintes France art print",
+  },
+  lanzarote: {
+    note: "It comes from a set of Lanzarote sketches of wind sculptures, salt-pan windmills and a whitewashed church, drawn on printed pages and torn paper.",
+    keyword: "Lanzarote art print",
+  },
+  driftwood: {
+    note: "It is part of a small series on driftwood found on Long Island in the Bahamas, isolated against plain black or white so the wood reads like a drawn line.",
+    keyword: "driftwood wall art",
+  },
+  windows: {
+    note: "It belongs to a group of abstract studio pieces built from layers of paint, paper and line rather than from a single place.",
+    keyword: "abstract wall art",
+  },
+  shells: {
+    note: "It is one of a series of seashell studies named after islands of the Bahamas.",
+    keyword: "Bahamas seashell art",
+  },
+  beach: {
+    note: "It comes from a series of black-line beach sketches from Long Island in the Bahamas: palms, casuarina trees and quiet water.",
+    keyword: "Bahamas beach wall art",
+  },
+  decon: {
+    note: "It is part of a black-and-white series about buildings coming apart, and the shapes that are left behind.",
+    keyword: "black and white abstract art",
+  },
+  fuerte: {
+    note: "It belongs to a group of Fuerteventura collages that rebuild the island’s coast, palms and villages from blocks of flat colour.",
+    keyword: "Fuerteventura wall art",
+  },
+  shellart: {
+    note: "It is one of a set of coloured seashell still lifes set against the shoreline.",
+    keyword: "seashell wall art",
+  },
+  stone: {
+    note: "It is a quiet still life of a single leaf and two stones against a plain white ground.",
+    keyword: "minimalist wall art",
+  },
+  collage: {
+    note: "It is one of a group of architectural collages in which a drawn building is set against torn paper and blocks of colour.",
+    keyword: "architectural collage print",
+  },
+  urban: {
+    note: "It belongs to a series of imagined city fragments built from hard-edged planes, glass and shadow.",
+    keyword: "geometric architecture art",
+  },
+  gaudi: {
+    note: "It comes from a set of Barcelona drawings of Gaudí’s buildings, drawn in black ink on tan and kraft paper.",
+    keyword: "Gaudí Barcelona art print",
+  },
+};
+
+const NO_PLACE = new Set(["Studio series", "Coastal still life"]);
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const withArticle = (s: string) => `${/^[aeiou]/i.test(s) ? "an" : "a"} ${s}`;
+
+function sizePhrase(sizes: string[]) {
+  const area = (s: string) => (s.match(/[\d.]+/g) ?? []).slice(0, 2).reduce((n, x) => n * Number(x), 1);
+  const sorted = [...sizes].sort((a, b) => area(a) - area(b));
+  const first = sorted[0];
+  const last = sorted.at(-1);
+  if (!first || !last) return "";
+  if (sizes.length === 1) return `, in one size: ${first}`;
+  if (sizes.length === 2) return `, in two sizes: ${first} and ${last}`;
+  return `, in ${sizes.length} sizes from ${first} to ${last}`;
+}
+
+const firstFitting = (max: number, options: string[]) => options.find((o) => o.length <= max) ?? options.at(-1) ?? "";
+
+const slugOf = (row: Row) => `${row[2]}-${row[4]}`;
+
+/** First listing of every other artwork in a series, used as companion pieces. */
+function companions(key: string, series: string) {
+  const keys = Object.keys(WORKS).filter((k) => WORKS[k]?.[6] === series);
+  const at = keys.indexOf(key);
+  const others = [...keys.slice(at + 1), ...keys.slice(0, at)].slice(0, 3);
+  return others.flatMap((k) => {
+    const row = ROWS.find((r) => r[2] === k);
+    return row ? [slugOf(row)] : [];
+  });
+}
+
+function expand(row: Row): Artwork {
+  const [id, path, key, edition, , formatIndex, materialIndex, price, listingPrice, sizes, featureIndex] = row;
+  const work = WORKS[key];
+  if (!work) throw new Error(`Unknown artwork "${key}" for shop listing ${id}`);
+  const [workTitle, subject, place, region, medium, collections, series] = work;
+  const productFormat = FORMATS[formatIndex] ?? "";
+  const printMaterial = MATERIALS[materialIndex] ?? "";
+  const kind = kindOf(productFormat);
+  const slug = slugOf(row);
+  const shownAs = withArticle(productFormat.replace(/\s*\(.*\)$/, "").toLowerCase());
+  const from = `$${price}`;
+  const seriesInfo = SERIES[series];
+  const editionText =
+    kind === "blanket" || kind === "mug"
+      ? `This edition is ${shownAs} in ${printMaterial.toLowerCase()}${sizePhrase(sizes)}. It is made to order and carries the artwork as a printed design.`
+      : `This edition is ${shownAs}, printed on ${printMaterial.toLowerCase()}${sizePhrase(sizes)}. The artwork itself and the material it is printed on are separate things: what you receive is a made-to-order reproduction, not the original.`;
+
+  return {
+    slug,
+    sku: `GAK-S-${id}`,
+    title: `${workTitle} — ${edition}`,
+    image: `/images/printify/${slug}.jpg`,
+    alt: `${ALT_LEAD[kind]} ${subject}`,
+    medium,
+    place,
+    year: region,
+    description: `${cap(subject)}. Shown here as ${shownAs}.`,
+    seoTitle: firstFitting(60, [
+      `${workTitle} ${edition} | GAK Creations`,
+      `${workTitle} ${edition.split(",")[0] ?? edition} | GAK Creations`,
+      `${workTitle} | GAK Creations`,
+      workTitle,
+    ]),
+    seoDescription: firstFitting(155, [
+      `${cap(shownAs.replace(/^an? /, ""))} by ${ARTIST}: ${subject}. From ${from}.`,
+      `${cap(subject)}. ${cap(shownAs.replace(/^an? /, ""))} from ${from}.`,
+      `${workTitle} by ${ARTIST}. ${cap(shownAs.replace(/^an? /, ""))} from ${from}.`,
+    ]),
+    keywords: [
+      `${workTitle} print`,
+      ...(NO_PLACE.has(place) ? [] : [`${place} wall art`]),
+      ...(seriesInfo ? [seriesInfo.keyword] : []),
+      KIND_KEYWORD[kind],
+    ],
+    story: [
+      `${cap(subject)}. Original medium: ${medium.toLowerCase()}, by ${ARTIST}.`,
+      ...(seriesInfo ? [seriesInfo.note] : []),
+      editionText,
+    ],
+    hanging: [HANGING[kind]],
+    collections,
+    productPath: `/product/${id}/${path}`,
+    price,
+    listingPrice,
+    priceCurrency: "USD",
+    printMaterial,
+    productFormat,
+    productKind: kind === "blanket" || kind === "mug" ? kind : "wall-art",
+    listingSizes: sizes,
+    listingFeatures: FEATURES[featureIndex] ?? [],
+    artworkGroup: key,
+    related: companions(key, series),
+  };
+}
+
+export const catalogAdditions: Artwork[] = ROWS.map(expand);
