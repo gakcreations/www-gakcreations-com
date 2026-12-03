@@ -28,6 +28,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const collectionEntries: SitemapEntry[] = [
           // Collection landing pages that organize the site's artwork.
           { path: "/collections", changefreq: "weekly", priority: "0.9" },
+          { path: "/print-quiz", changefreq: "monthly", priority: "0.7" },
           { path: "/architectural-art-prints", changefreq: "monthly", priority: "0.9" },
           { path: "/coastal-wall-art", changefreq: "monthly", priority: "0.9" },
           { path: "/travel-collage-prints", changefreq: "monthly", priority: "0.9" },

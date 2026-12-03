@@ -36,6 +36,9 @@ export function SiteHeader() {
           <Link to="/artwork" className="eyebrow hover:text-ink">
             Artwork
           </Link>
+          <Link to="/print-quiz" className="eyebrow hover:text-ink">
+            Find My Print
+          </Link>
           <Link to="/architectural-art-prints" className="eyebrow hover:text-ink">
             Buying Guide
           </Link>

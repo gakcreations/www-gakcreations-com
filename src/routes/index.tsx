@@ -2,6 +2,7 @@ import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter, handleImageError } from "@/components/SiteChrome";
 import { StudioListSection } from "@/components/StudioListForm";
+import { Button } from "@/components/ui/button";
 
 import { collections } from "@/data/collections";
 import { artworks, formatFromPrice, homepageFeaturedArtworks } from "@/data/artworks";
@@ -197,6 +198,7 @@ function Hero() {
             >
               Explore Collections
             </Link>
+            <Button asChild variant="outline"><Link to="/print-quiz">Find my print →</Link></Button>
           </div>
         </div>
 

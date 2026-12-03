@@ -26,4 +26,8 @@ Blocked on owner (outside the site):
 # All shop products on the website (2026-12-03)
 - [x] Add the 156 remaining in-stock, distinct shop listings (France, Saintes, Lanzarote, Bahamas, Gaudí, collages, blankets, mug) with pictures, prices, sizes, Product data and Google feed entries — 199 listings on the site.
 - [x] Three sketchbook drawings (Abbaye aux Dames, Guggenheim Bilbao, San Juan de Baños) now point to their shop editions.
-- [ ] Owner to confirm: one page per repeated listing (30 copies skipped) and leaving out 25 sold-out listings.
+- [x] Owner confirmed: one page per repeated listing and leaving out prints sold out in every size.
+
+# Print recommendation quiz (2026-12-03)
+- [x] Add a three-question room, style and budget quiz with AI Gateway catalogue matching and specific shop links.
+- [x] Verify budget/listing rules and complete the quiz on desktop and mobile; 27 tests passed and failed requests preserve choices.

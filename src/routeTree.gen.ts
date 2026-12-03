@@ -25,6 +25,7 @@ import { Route as HousewarmingArtGiftsRouteImport } from './routes/housewarming-
 import { Route as LivingRoomWallArtRouteImport } from './routes/living-room-wall-art'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MerchantFeedDotxmlRouteImport } from './routes/merchant-feed[.]xml'
+import { Route as PrintQuizRouteImport } from './routes/print-quiz'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as RefundPolicyRouteImport } from './routes/refund-policy'
 import { Route as ShippingPolicyRouteImport } from './routes/shipping-policy'
@@ -118,6 +119,11 @@ const MerchantFeedDotxmlRoute = MerchantFeedDotxmlRouteImport.update({
   path: '/merchant-feed.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrintQuizRoute = PrintQuizRouteImport.update({
+  id: '/print-quiz',
+  path: '/print-quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -196,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/living-room-wall-art': typeof LivingRoomWallArtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/merchant-feed.xml': typeof MerchantFeedDotxmlRoute
+  '/print-quiz': typeof PrintQuizRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
@@ -226,6 +233,7 @@ export interface FileRoutesByTo {
   '/living-room-wall-art': typeof LivingRoomWallArtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/merchant-feed.xml': typeof MerchantFeedDotxmlRoute
+  '/print-quiz': typeof PrintQuizRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
@@ -257,6 +265,7 @@ export interface FileRoutesById {
   '/living-room-wall-art': typeof LivingRoomWallArtRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/merchant-feed.xml': typeof MerchantFeedDotxmlRoute
+  '/print-quiz': typeof PrintQuizRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/refund-policy': typeof RefundPolicyRoute
   '/shipping-policy': typeof ShippingPolicyRoute
@@ -289,6 +298,7 @@ export interface FileRouteTypes {
     | '/living-room-wall-art'
     | '/llms.txt'
     | '/merchant-feed.xml'
+    | '/print-quiz'
     | '/privacy-policy'
     | '/refund-policy'
     | '/shipping-policy'
@@ -319,6 +329,7 @@ export interface FileRouteTypes {
     | '/living-room-wall-art'
     | '/llms.txt'
     | '/merchant-feed.xml'
+    | '/print-quiz'
     | '/privacy-policy'
     | '/refund-policy'
     | '/shipping-policy'
@@ -349,6 +360,7 @@ export interface FileRouteTypes {
     | '/living-room-wall-art'
     | '/llms.txt'
     | '/merchant-feed.xml'
+    | '/print-quiz'
     | '/privacy-policy'
     | '/refund-policy'
     | '/shipping-policy'
@@ -380,6 +392,7 @@ export interface RootRouteChildren {
   LivingRoomWallArtRoute: typeof LivingRoomWallArtRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   MerchantFeedDotxmlRoute: typeof MerchantFeedDotxmlRoute
+  PrintQuizRoute: typeof PrintQuizRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   RefundPolicyRoute: typeof RefundPolicyRoute
   ShippingPolicyRoute: typeof ShippingPolicyRoute
@@ -508,6 +521,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MerchantFeedDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/print-quiz': {
+      id: '/print-quiz'
+      path: '/print-quiz'
+      fullPath: '/print-quiz'
+      preLoaderRoute: typeof PrintQuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy-policy': {
       id: '/privacy-policy'
       path: '/privacy-policy'
@@ -612,6 +632,7 @@ const rootRouteChildren: RootRouteChildren = {
   LivingRoomWallArtRoute: LivingRoomWallArtRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   MerchantFeedDotxmlRoute: MerchantFeedDotxmlRoute,
+  PrintQuizRoute: PrintQuizRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   RefundPolicyRoute: RefundPolicyRoute,
   ShippingPolicyRoute: ShippingPolicyRoute,
