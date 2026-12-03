@@ -48,6 +48,7 @@ const BASE_PROMPT = [
   "Produce a professional, showroom-quality version of this same photo.",
   "Keep the product itself exactly as it is: the artwork's image, lines, colours, text, signature, proportions, frame and mat must stay identical.",
   "Do not redraw, restyle, crop into, add to or remove anything inside the artwork, and do not add any text, watermark, logo, people or extra products.",
+  "Do not add a frame, mat or glass that the photo does not already show, and do not remove one that it does.",
   "Correct the lighting: soft, even, natural daylight with accurate colour and white balance, and no glare, reflections, colour cast or harsh shadows.",
   "Straighten the perspective so the product sits square to the camera and is fully visible with comfortable space around it.",
 ].join(" ");

@@ -22,3 +22,6 @@
 - The site carries one page per distinct shop listing title (the newest in-stock copy) and skips listings sold out in every size; why: duplicate pages compete in search and sold-out buy buttons lose buyers.
 - Listings that are not wall art set `productKind` (`blanket`, `mug`) so the page wording, format filter and Merchant feed category don't call them prints.
 - The public print quiz uses AI Gateway embeddings with native vector dimensions, generated offline by `scripts/generate-print-embeddings.ts` and bundled server-only; regenerate after catalogue text changes, and filter canonical listed wall art by minimum USD price before semantic ranking so suggestions cannot invent products or exceed the selected starting-price budget.
+
+- The photo studio (`/photo-studio`, `/api/studio/enhance`) is owner-only: the endpoint itself checks the bearer token and the `admin` role (`has_role`), and all reads/writes run as that user under RLS; why: each clean-up spends AI credits. Owner emails in `studio_admin_emails` get the role automatically at first sign-in.
+- Listing-photo clean-up streams from the image-edit model and saves the result to the private `listing-photos` bucket before answering; the prompt must forbid changing the artwork or adding/removing a frame; why: a listing photo that differs from the product misleads buyers.

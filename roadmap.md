@@ -31,3 +31,7 @@ Blocked on owner (outside the site):
 # Print recommendation quiz (2026-12-03)
 - [x] Add a three-question room, style and budget quiz with AI Gateway catalogue matching and specific shop links.
 - [x] Verify budget/listing rules and complete the quiz on desktop and mobile; 27 tests passed and failed requests preserve choices.
+
+# Photo studio for listing photos (2026-12-03)
+- [x] Private owner page to upload listing photos; AI Gateway cleans background and lighting in three showroom looks; results saved and downloadable (owner confirmed: download).
+- [ ] Give the owner's Google email access (waits on the owner telling us which email they sign in with).
