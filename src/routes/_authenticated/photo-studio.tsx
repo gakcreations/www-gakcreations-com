@@ -1,10 +1,13 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Download, Loader2, RotateCcw, Trash2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { SiteHeader } from "@/components/SiteChrome";
 import { Button } from "@/components/ui/button";
+import { ResponsiveImage } from "@/components/ResponsiveImage";
+import { artworks, type Artwork } from "@/data/artworks";
+import { imageManifest } from "@/lib/image-manifest";
 import {
   LISTING_PHOTO_BUCKET,
   LOOKS,
@@ -27,6 +30,15 @@ export const Route = createFileRoute("/_authenticated/photo-studio")({
 
 const MAX_FILES = 6;
 const MAX_EDGE = 2048;
+const PICKER_LIMIT = 12;
+
+/** Largest web copy of a picture already on the site. */
+async function fetchSitePicture(work: Artwork): Promise<Blob> {
+  const best = imageManifest[work.image]?.variants.at(-1)?.jpg ?? work.image;
+  const response = await fetch(encodeURI(best));
+  if (!response.ok) throw new Error("That website picture could not be opened.");
+  return response.blob();
+}
 
 type QueueItem = { key: string; name: string; status: "waiting" | "uploading" | "working" | "done" | "failed"; note?: string };
 
@@ -42,7 +54,7 @@ type Photo = {
 };
 
 /** Shrinks a phone photo to a sensible upload size and reports its shape. */
-async function prepareFile(file: File): Promise<{ blob: Blob; orientation: Orientation }> {
+async function prepareFile(file: Blob): Promise<{ blob: Blob; orientation: Orientation }> {
   const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
   const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
   const width = Math.round(bitmap.width * scale);
@@ -135,6 +147,28 @@ function PhotoStudioPage() {
   const [listingName, setListingName] = useState("");
   const [look, setLook] = useState<LookId>("studio");
   const [files, setFiles] = useState<File[]>([]);
+  const [picked, setPicked] = useState<string[]>([]);
+  const [search, setSearch] = useState("");
+  const pickerMatches = useMemo(() => {
+    const words = search.toLowerCase().split(/\s+/).filter(Boolean);
+    return artworks.filter((work) => {
+      const text = `${work.title} ${work.place}`.toLowerCase();
+      return words.every((word) => text.includes(word));
+    });
+  }, [search]);
+  const total = files.length + picked.length;
+
+  function togglePicked(slug: string) {
+    setFormError(null);
+    setPicked((current) => {
+      if (current.includes(slug)) return current.filter((value) => value !== slug);
+      if (current.length + files.length >= MAX_FILES) {
+        setFormError(`You can clean up ${MAX_FILES} photos at a time.`);
+        return current;
+      }
+      return [...current, slug];
+    });
+  }
   const [queue, setQueue] = useState<QueueItem[]>([]);
   const [running, setRunning] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -165,24 +199,30 @@ function PhotoStudioPage() {
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (running) return;
-    if (files.length === 0) {
+    if (total === 0) {
       setFormError("Choose at least one photo first.");
       return;
     }
     setFormError(null);
     setRunning(true);
-    const batch = files.map((file, index) => ({ key: `${Date.now()}-${index}`, file }));
-    setQueue(batch.map(({ key, file }) => ({ key, name: file.name, status: "waiting" })));
+    const stamp = Date.now();
+    const batch = [
+      ...artworks
+        .filter((work) => picked.includes(work.slug))
+        .map((work) => ({ key: `${stamp}-${work.slug}`, name: work.title, listing: work.title, open: () => fetchSitePicture(work) })),
+      ...files.map((file, index) => ({ key: `${stamp}-${index}`, name: file.name, listing: listingName.trim(), open: async (): Promise<Blob> => file })),
+    ].slice(0, MAX_FILES);
+    setQueue(batch.map(({ key, name }) => ({ key, name, status: "waiting" })));
 
-    for (const { key, file } of batch) {
+    for (const { key, listing, open } of batch) {
       try {
         patch(key, { status: "uploading" });
-        const { blob, orientation } = await prepareFile(file);
+        const { blob, orientation } = await prepareFile(await open());
         const id = crypto.randomUUID();
         const originalPath = `${user.id}/${id}/original.jpg`;
         const upload = await supabase.storage.from(LISTING_PHOTO_BUCKET).upload(originalPath, blob, { contentType: "image/jpeg" });
         if (upload.error) throw new Error("The photo could not be uploaded. Please try again.");
-        const insert = await supabase.from("listing_photos").insert({ id, listing_name: listingName.trim(), look, original_path: originalPath });
+        const insert = await supabase.from("listing_photos").insert({ id, listing_name: listing, look, original_path: originalPath });
         if (insert.error) throw new Error("The photo could not be saved. Please try again.");
         patch(key, { status: "working" });
         await runEnhance(id, orientation, (step) => patch(key, { note: `Step ${step} of 3` }));
@@ -193,6 +233,7 @@ function PhotoStudioPage() {
       await queryClient.invalidateQueries({ queryKey: ["listing-photos", user.id] });
     }
     setFiles([]);
+    setPicked([]);
     if (fileInput.current) fileInput.current.value = "";
     setRunning(false);
   }
@@ -250,13 +291,52 @@ function PhotoStudioPage() {
         ) : (
           <>
             <p className="mt-5 max-w-2xl leading-relaxed text-ink-soft">
-              Upload your own photos of a listing. AI evens out the lighting and swaps the background for a showroom look, then you download the result.
+              Pick pictures already on your website or upload your own photos. AI evens out the lighting and swaps the background for a showroom look, then you download the result.
             </p>
 
             <form onSubmit={(event) => void submit(event)} className="mt-10 max-w-3xl">
               <fieldset disabled={running} className="space-y-8">
                 <div>
-                  <label htmlFor="listing-name" className="block text-sm font-medium">Listing name (optional)</label>
+                  <label htmlFor="site-picture-search" className="block text-sm font-medium">Pictures already on your website</label>
+                  <input
+                    id="site-picture-search"
+                    type="search"
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                    placeholder="Search by name or place, e.g. Bahamas"
+                    className="mt-2 w-full rounded border border-rule bg-transparent px-4 py-3"
+                  />
+                  <p className="mt-2 text-sm text-ink-soft" aria-live="polite">
+                    {pickerMatches.length === 0
+                      ? "No pictures match that search."
+                      : pickerMatches.length > PICKER_LIMIT
+                        ? `Showing ${PICKER_LIMIT} of ${pickerMatches.length} — search to narrow it down.`
+                        : `${pickerMatches.length} ${pickerMatches.length === 1 ? "picture" : "pictures"}`}
+                    {picked.length > 0 ? ` · ${picked.length} chosen` : ""}
+                  </p>
+                  <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {pickerMatches.slice(0, PICKER_LIMIT).map((work) => {
+                      const chosen = picked.includes(work.slug);
+                      return (
+                        <li key={work.slug} className="min-w-0">
+                          <button
+                            type="button"
+                            aria-pressed={chosen}
+                            onClick={() => togglePicked(work.slug)}
+                            className={`block w-full rounded border p-2 text-left transition-colors ${chosen ? "border-ink bg-paper-warm" : "border-rule hover:bg-paper-warm"}`}
+                          >
+                            <ResponsiveImage src={work.image} alt="" sizes="160px" loading="lazy" className="aspect-square w-full bg-paper-warm object-contain" />
+                            <span className="mt-2 block truncate text-sm">{work.title}</span>
+                            <span className="block text-xs text-ink-soft">{chosen ? "Chosen" : "Tap to choose"}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+
+                <div>
+                  <label htmlFor="listing-name" className="block text-sm font-medium">Listing name for uploaded photos (optional)</label>
                   <input
                     id="listing-name"
                     value={listingName}
@@ -283,7 +363,7 @@ function PhotoStudioPage() {
                 </div>
 
                 <div>
-                  <label htmlFor="listing-files" className="block text-sm font-medium">Photos (up to {MAX_FILES} at a time)</label>
+                  <label htmlFor="listing-files" className="block text-sm font-medium">Or upload your own photos</label>
                   <input
                     id="listing-files"
                     ref={fileInput}
@@ -292,8 +372,9 @@ function PhotoStudioPage() {
                     multiple
                     onChange={(event) => {
                       const chosen = Array.from(event.target.files ?? []);
-                      setFiles(chosen.slice(0, MAX_FILES));
-                      setFormError(chosen.length > MAX_FILES ? `Only the first ${MAX_FILES} photos will be used.` : null);
+                      const room = Math.max(0, MAX_FILES - picked.length);
+                      setFiles(chosen.slice(0, room));
+                      setFormError(chosen.length > room ? `You can clean up ${MAX_FILES} photos at a time, so only the first ${room} uploaded will be used.` : null);
                     }}
                     className="mt-2 block w-full rounded border border-dashed border-rule px-4 py-6 text-sm file:mr-4 file:rounded file:border-0 file:bg-ink file:px-4 file:py-2 file:text-paper"
                   />
@@ -302,7 +383,7 @@ function PhotoStudioPage() {
 
               {formError && <p role="alert" className="mt-5 text-sm text-destructive">{formError}</p>}
               <Button type="submit" className="mt-8" disabled={running}>
-                {running ? <><Loader2 className="animate-spin" /> Working…</> : files.length > 1 ? `Clean up ${files.length} photos` : "Clean up photo"}
+                {running ? <><Loader2 className="animate-spin" /> Working…</> : total > 1 ? `Clean up ${total} photos` : "Clean up photo"}
               </Button>
             </form>
 
