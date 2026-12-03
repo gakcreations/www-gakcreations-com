@@ -76,7 +76,7 @@ function CollectionsIndex() {
               Art print <em className="font-light">collections</em> by Gerald Allen Knowles
             </h1>
             <p className="mt-8 max-w-2xl text-base leading-relaxed text-ink-soft md:text-lg">
-              Six bodies of work drawn across Europe and the islands of the Atlantic — architecture,
+              Seven bodies of work drawn across Europe, the Bahamas and the islands of the Atlantic — architecture,
               coastal scenes, travel collages, volcanic landscapes and the modern landmarks that
               refuse the right angle. Most pieces are available as made-to-order prints, shipped
               worldwide; drawings not yet in the shop can be requested by email.

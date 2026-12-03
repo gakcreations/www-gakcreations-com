@@ -302,12 +302,13 @@ function Narrative() {
             <h3 className="font-display text-2xl text-ink md:text-3xl">Inspirations and places</h3>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-ink-soft md:text-[1.05rem]">
               <p>
-                The archive is organised around six recurring territories: <Link to="/collections/$slug" params={{ slug: "architecture" }} className="underline underline-offset-4">architecture</Link>,{" "}
+                The archive is organised around seven recurring territories: <Link to="/collections/$slug" params={{ slug: "architecture" }} className="underline underline-offset-4">architecture</Link>,{" "}
                 <Link to="/collections/$slug" params={{ slug: "coastal" }} className="underline underline-offset-4">coastal artwork</Link>,{" "}
                 <Link to="/collections/$slug" params={{ slug: "travel" }} className="underline underline-offset-4">travel collages</Link>,{" "}
                 <Link to="/collections/$slug" params={{ slug: "fuerteventura" }} className="underline underline-offset-4">Fuerteventura landscapes</Link>,{" "}
-                <Link to="/collections/$slug" params={{ slug: "gaudi-and-modern-landmarks" }} className="underline underline-offset-4">Gaudí and modern landmarks</Link>, and{" "}
-                <Link to="/collections/$slug" params={{ slug: "nature" }} className="underline underline-offset-4">nature studies</Link>. Together they trace a consistent interest in places where form and weather meet — Romanesque façades in France, Atlantic harbours, Barcelona curves, and the older volcanic ground of the Canary Islands.
+                <Link to="/collections/$slug" params={{ slug: "gaudi-and-modern-landmarks" }} className="underline underline-offset-4">Gaudí and modern landmarks</Link>,{" "}
+                <Link to="/collections/$slug" params={{ slug: "nature" }} className="underline underline-offset-4">nature studies</Link>, and{" "}
+                <Link to="/collections/$slug" params={{ slug: "bahamas" }} className="underline underline-offset-4">the Bahamas</Link>. Together they trace a consistent interest in places where form and weather meet — Romanesque façades in France, Atlantic harbours, Barcelona curves, and the older volcanic ground of the Canary Islands.
               </p>
               <p>
                 These inspirations keep the work varied without losing coherence. Whether the subject is

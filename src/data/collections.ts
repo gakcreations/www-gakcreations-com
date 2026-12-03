@@ -451,6 +451,92 @@ export const collections: Collection[] = [
     ],
     related: ["coastal", "fuerteventura"],
   },
+  {
+    slug: "bahamas",
+    name: "The Bahamas",
+    seoTitle: "Bahamas Wall Art & Beach Prints | GAK Creations",
+    seoDescription:
+      "Bahamas wall art by Gerald Allen Knowles: palms, casuarina trees and Long Island shorelines as framed posters and canvas prints. Made to order.",
+    eyebrow: "Collection N° 07",
+    heading: "The Bahamas",
+    lede: "Palms, casuarinas and a horizon that hardly moves — the islands drawn in ink, then given one colour at a time.",
+    keywords: [
+      "Bahamas wall art",
+      "Bahamas art print",
+      "Caribbean beach wall art",
+      "palm tree art print",
+      "casuarina tree art",
+      "Long Island Bahamas art",
+    ],
+    hero: "/images/printify/bahamas-tropical-shores-and-breeze.jpg",
+    heroAlt:
+      "Framed Bahamas art print of palm trees above a curving beach, drawn in ink with soft blue-grey washes",
+    body: [
+      "The Bahamas pieces begin the same way as the rest of the archive: with a careful ink drawing. A palm bent by the wind, the long curve of a beach, casuarina branches hanging over still water. The line is fine and close, more like engraving than sketching, and it is what holds every one of these pictures together.",
+      "What changes from piece to piece is what the drawing is paired with. In some, a single flat colour takes over the sky and the sea — a golden yellow, a bright blue. In others the shoreline is drawn across old printed pages, handwriting and staves of sheet music, so the view arrives with the feeling of something kept in a drawer.",
+      "A few go further and bring in the map. The islands are named across the sky while the beach is drawn below, in the manner of an old travel poster. These sit naturally beside the Fuerteventura map pieces, which use the same idea on the other side of the Atlantic.",
+      "As prints, the collection divides neatly in two. The blue and sepia works are quiet and easy to place in a bedroom or a reading corner. The yellow works are accents: one is usually enough for a room.",
+    ],
+    sections: [
+      {
+        heading: "Palms and casuarinas",
+        paragraphs: [
+          "Two trees carry this collection. The coconut palm gives the upright, wind-shaped silhouette that most people picture when they think of the islands. The casuarina, with its long hanging needles, does something different — it frames the sea from above, like a curtain, and turns an open view into a sheltered one.",
+          "Both are drawn as structure rather than decoration. The spacing of the fronds and the weight of a branch matter more than any single leaf.",
+        ],
+      },
+      {
+        heading: "Choosing a Bahamas print",
+        paragraphs: [
+          "Most of these artworks are listed in two editions: a framed paper poster and a framed canvas print. The poster keeps the fine line crisp behind glazing; the canvas gives the same image a woven surface and no reflections. Each print page shows the sizes, frame colours and starting price taken from its shop listing.",
+          "For a pair, combine one sepia casuarina piece with one of the blue shoreline drawings. For a single statement, choose one of the golden-yellow works and keep the wall around it plain.",
+        ],
+      },
+    ],
+    works: [
+      {
+        sku: "GAK-BAH-004",
+        title: "Bahamas Tropical Shores & Breeze",
+        image: "/images/printify/bahamas-tropical-shores-and-breeze.jpg",
+        alt: "Framed Bahamas art print of palm trees above a curving beach, drawn in ink with soft blue-grey washes",
+        medium: "Ink drawing with colour wash",
+        place: "The Bahamas",
+        description:
+          "Palms stand above a long curve of Bahamian beach, drawn in ink with soft blue-grey washes across the sky and the water.",
+      },
+      {
+        sku: "GAK-BAH-002",
+        title: "Fragments of an Infinite Shore",
+        image: "/images/printify/fragments-of-an-infinite-shore-bahamas.jpg",
+        alt: "Framed Bahamas art print of palm trees over a beach in black and white against golden yellow",
+        medium: "Ink drawing with colour",
+        place: "The Bahamas",
+        description:
+          "Palms lean over a Bahamian beach in black-and-white line against flat fields of golden yellow and black — bold, graphic and warm.",
+      },
+      {
+        sku: "GAK-BAH-009",
+        title: "Vintage Music Under the Casuarina Tree",
+        image: "/images/printify/vintage-music-under-the-casuarina-tree.jpg",
+        alt: "Framed Bahamas art print of a casuarina tree over a beach, drawn across old sheet music and handwriting in sepia",
+        medium: "Ink drawing and vintage paper collage",
+        place: "The Bahamas",
+        description:
+          "A casuarina tree shades a Bahamian beach, drawn in ink over old printed pages, handwriting and lines of sheet music in warm sepia.",
+      },
+      {
+        sku: "GAK-BAH-006",
+        title: "The Bahamas — Atlantic Ocean Travel Poster",
+        image: "/images/printify/the-bahamas-atlantic-ocean-travel-poster.jpg",
+        alt: "Framed Bahamas travel poster of a windswept palm and beach drawn over a map of the islands",
+        medium: "Ink drawing and map collage",
+        place: "The Bahamas",
+        description:
+          "A windswept palm and an open Bahamian beach drawn in ink across a map of the islands, lettered “The Bahamas · Atlantic Ocean”.",
+      },
+    ],
+    related: ["coastal", "nature"],
+  },
 ];
 
 export const getCollection = (slug: string) => collections.find((c) => c.slug === slug);

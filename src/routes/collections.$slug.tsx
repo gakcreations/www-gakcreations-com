@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter, handleImageError } from "@/components/SiteChrom
 import type { Collection } from "@/data/collections";
 import { collections, getCollection } from "@/data/collections";
 import { journal } from "@/data/journal";
-import { artworkByImage } from "@/data/artworks";
+import { artworkByImage, artworksInCollection, formatFromPrice } from "@/data/artworks";
 import {
   artworkAltText,
   artworkKeywords,
@@ -82,6 +82,7 @@ function CollectionPage() {
     .map((slug: string) => collections.find((x) => x.slug === slug))
     .filter(Boolean) as Collection[];
   const posts = journal.filter((p) => p.relatedCollection === c.slug);
+  const shopPrints = artworksInCollection(c.slug).filter((a) => a.productPath && a.price);
 
   return (
     <div className="min-h-screen bg-paper text-ink font-body">
@@ -216,6 +217,43 @@ function CollectionPage() {
             </div>
           </div>
         </section>
+
+        {shopPrints.length > 0 && (
+          <section className="border-b border-ink/15">
+            <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-12 md:py-24">
+              <h2 className="font-display text-4xl md:text-5xl">
+                Prints you can <em className="font-light">buy now</em>
+              </h2>
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-soft">
+                Every print below has its own shop listing. Prices are the lowest size and finish in that listing.
+              </p>
+              <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+                {shopPrints.map((p) => (
+                  <li key={p.slug}>
+                    <Link to="/artwork/$slug" params={{ slug: p.slug }} className="group block">
+                      <div className="overflow-hidden bg-paper-warm">
+                        <ResponsiveImage
+                          src={p.image}
+                          alt={p.alt}
+                          width={600}
+                          height={600}
+                          loading="lazy"
+                          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                          className="aspect-square w-full object-cover transition duration-700 group-hover:scale-[1.02]"
+                          onError={handleImageError}
+                        />
+                      </div>
+                      <h3 className="mt-4 font-display text-lg leading-snug md:text-xl">{p.title}</h3>
+                      <p className="mt-1 text-xs uppercase tracking-[0.18em] text-ink-soft">
+                        {formatFromPrice(p)}
+                      </p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {posts.length > 0 && (
           <section className="border-b border-ink/15 bg-paper-warm">

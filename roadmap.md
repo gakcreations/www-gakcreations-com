@@ -12,9 +12,13 @@
 - [x] Remove Klaviyo website scripts and unused types; preserve the studio signup form.
 
 Blocked on owner (outside the site):
-- Bahamas / Caribbean artwork: none on the site yet — needs the artworks before pages can be built.
 - Printify: "Syphonmy" typo, size-count contradictions, check "from" prices on framed listings, list the five unlisted drawings, shop tags.
 - Google Merchant Center submission, Google reviews, second GA tag in GTM.
 
 # Google Merchant Center walkthrough (2026-11-18)
 - [ ] Guide owner one screen at a time (waits on owner finishing each step in Google).
+
+# New shop prints: SEO, tags and rich results (2026-12-03)
+- [x] Add the 27 newest shop listings (Bahamas, Barcelona, Rome, Fuerteventura maps) as artwork pages with keywords, Product data, images and feed entries.
+- [x] New Bahamas collection; shop prints listed on every collection page.
+- [x] Correct "From" prices on the 16 earlier listings (lowest variant) while the Google feed keeps each listing's opening price.

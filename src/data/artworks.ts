@@ -25,10 +25,14 @@ export interface Artwork {
   collections: string[];
   /** Path of the matching listing in the Printify shop, if it has one. */
   productPath?: string;
-  /** Verified starting price shown by the linked Printify listing. */
+  /** Lowest verified variant price in the linked Printify listing ("From" price). */
   price?: string;
   /** ISO 4217 currency used by the linked Printify listing. */
   priceCurrency?: "USD";
+  /** Price the listing shows when it first opens (its default size and frame); used by the Merchant feed. */
+  listingPrice?: string;
+  /** Delivery restriction stated in the shop listing, if any. */
+  shippingNote?: string;
   /** Listing-specific presentation; the original medium is not the print material. */
   printMaterial?: string;
   productFormat?: string;
@@ -48,6 +52,8 @@ const GUGGENHEIM = "/images/Guggenheim Museum Bilba, Spain.jpg";
 const SAN_JUAN = "/images/Chruch of San Juan Bautista de Banos, Spain.jpg";
 const FUERTEVENTURA = "/images/Fuerteventura Chapel.jpg";
 const BOAT = "/images/The Boat That Dreams Of Sea.jpg";
+
+import { shopAdditions } from "./artworks-shop-2026-12";
 
 export const artworks: Artwork[] = [
   {
@@ -259,7 +265,8 @@ export const artworks: Artwork[] = [
     ],
     collections: ["architecture", "travel"],
     productPath: "/product/28619938/watercolor-cathedrale-saint-pierre-saintes-france-poster-textured-matte-art-print",
-    price: "90.94",
+    price: "23.94",
+    listingPrice: "90.94",
     priceCurrency: "USD",
     printMaterial: "Textured 285gsm watercolour paper",
     productFormat: "Textured matte art print",
@@ -308,6 +315,7 @@ export const artworks: Artwork[] = [
     collections: ["fuerteventura", "nature", "coastal"],
     productPath: "/product/29077506/fine-art-print-arch-of-wind-and-amp-time-fuerteventura",
     price: "29.99",
+    listingPrice: "29.99",
     priceCurrency: "USD",
     printMaterial: "175gsm fine art paper",
     productFormat: "Fine art print with passepartout mount (frame not included)",
@@ -355,7 +363,8 @@ export const artworks: Artwork[] = [
     ],
     collections: ["fuerteventura", "nature", "coastal"],
     productPath: "/product/29079266/fuerteventura-erosion-gate-framed-paper-poster-canary-islands-travel-art",
-    price: "321.85",
+    price: "59.33",
+    listingPrice: "321.85",
     priceCurrency: "USD",
     printMaterial: "310gsm fine art or 260gsm semi-gloss paper",
     productFormat: "Framed paper poster (matte black pinewood frame)",
@@ -404,6 +413,7 @@ export const artworks: Artwork[] = [
     collections: ["fuerteventura", "nature"],
     productPath: "/product/29077201/mystical-fuerteventura-dream-nights-fine-art-print",
     price: "29.99",
+    listingPrice: "29.99",
     priceCurrency: "USD",
     printMaterial: "175gsm fine art paper",
     productFormat: "Fine art print with passepartout mount (frame not included)",
@@ -451,6 +461,7 @@ export const artworks: Artwork[] = [
     collections: ["fuerteventura", "coastal", "nature"],
     productPath: "/product/29076799/fine-art-print-fuerteventura-palm-trees-symphony",
     price: "29.99",
+    listingPrice: "29.99",
     priceCurrency: "USD",
     printMaterial: "175gsm fine art paper",
     productFormat: "Fine art print with passepartout mount (frame not included)",
@@ -497,7 +508,8 @@ export const artworks: Artwork[] = [
     ],
     collections: ["fuerteventura", "nature", "travel"],
     productPath: "/product/29077058/fuerteventura-magical-landscape-framed-poster",
-    price: "321.85",
+    price: "59.33",
+    listingPrice: "321.85",
     priceCurrency: "USD",
     printMaterial: "310gsm fine art or 260gsm semi-gloss paper",
     productFormat: "Framed paper poster (matte black pinewood frame)",
@@ -544,7 +556,8 @@ export const artworks: Artwork[] = [
     ],
     collections: ["fuerteventura", "nature", "architecture"],
     productPath: "/product/29076921/framed-paper-poster-fuerteventura-mystical-chapel-in-mountainous-landscape",
-    price: "321.85",
+    price: "59.33",
+    listingPrice: "321.85",
     priceCurrency: "USD",
     printMaterial: "310gsm fine art or 260gsm semi-gloss paper",
     productFormat: "Framed paper poster (matte black pinewood frame)",
@@ -592,6 +605,7 @@ export const artworks: Artwork[] = [
     collections: ["coastal", "fuerteventura", "nature"],
     productPath: "/product/29106370/fuerteventura-waves-fine-art-print-syphonmy-of-waves-passepartout-frame",
     price: "29.99",
+    listingPrice: "29.99",
     priceCurrency: "USD",
     printMaterial: "175gsm fine art paper",
     productFormat: "Fine art print with passepartout mount (frame not included)",
@@ -636,7 +650,8 @@ export const artworks: Artwork[] = [
     ],
     collections: ["architecture", "travel"],
     productPath: "/product/28619889/cathedral-saint-pierre-saintes-france-framed-paper-poster",
-    price: "270.60",
+    price: "100.73",
+    listingPrice: "270.60",
     priceCurrency: "USD",
     printMaterial: "310gsm fine art or 260gsm semi-gloss paper",
     productFormat: "Framed paper poster (matte black pinewood frame)",
@@ -681,7 +696,8 @@ export const artworks: Artwork[] = [
     ],
     collections: ["coastal", "fuerteventura", "nature"],
     productPath: "/product/29076674/fuerteventura-palm-trees-coastal-beach-framed-paper-poster",
-    price: "203.48",
+    price: "59.33",
+    listingPrice: "203.48",
     priceCurrency: "USD",
     printMaterial: "310gsm fine art or 260gsm semi-gloss paper",
     productFormat: "Framed paper poster (matte black pinewood frame)",
@@ -726,6 +742,7 @@ export const artworks: Artwork[] = [
     collections: ["coastal", "fuerteventura", "nature"],
     productPath: "/product/29076935/fuerteventura-landscape-fine-art-print-passepartout-frame-serene-coastal-cliff-illustration",
     price: "29.99",
+    listingPrice: "29.99",
     priceCurrency: "USD",
     printMaterial: "175gsm fine art paper",
     productFormat: "Fine art print with passepartout mount (frame not included)",
@@ -769,7 +786,8 @@ export const artworks: Artwork[] = [
     ],
     collections: ["fuerteventura", "nature", "coastal"],
     productPath: "/product/29077169/mystical-fuerteventura-black-and-amp-white-palm-trees-poster-framed-paper-art",
-    price: "203.48",
+    price: "59.33",
+    listingPrice: "203.48",
     priceCurrency: "USD",
     printMaterial: "310gsm fine art or 260gsm semi-gloss paper",
     productFormat: "Framed paper poster (matte black pinewood frame)",
@@ -813,7 +831,8 @@ export const artworks: Artwork[] = [
     ],
     collections: ["fuerteventura", "nature", "coastal"],
     productPath: "/product/29077451/framed-paper-poster-arch-of-wind-and-amp-time-fuerteventura-canary-islands",
-    price: "321.85",
+    price: "59.33",
+    listingPrice: "321.85",
     priceCurrency: "USD",
     printMaterial: "310gsm fine art or 260gsm semi-gloss paper",
     productFormat: "Framed paper poster (matte black pinewood frame)",
@@ -859,6 +878,7 @@ export const artworks: Artwork[] = [
     collections: ["fuerteventura", "nature", "coastal"],
     productPath: "/product/29079379/erosion-gate-fuerteventura-canary-islands-fine-art-print-with-passepartout-frame",
     price: "29.99",
+    listingPrice: "29.99",
     priceCurrency: "USD",
     printMaterial: "175gsm fine art paper",
     productFormat: "Fine art print with passepartout mount (frame not included)",
@@ -903,7 +923,8 @@ export const artworks: Artwork[] = [
     ],
     collections: ["coastal", "fuerteventura", "nature"],
     productPath: "/product/29106277/fuerteventura-symphony-of-waves-framed-poster",
-    price: "92.96",
+    price: "59.33",
+    listingPrice: "92.96",
     priceCurrency: "USD",
     printMaterial: "310gsm fine art or 260gsm semi-gloss paper",
     productFormat: "Framed paper poster (matte black pinewood frame)",
@@ -948,7 +969,8 @@ export const artworks: Artwork[] = [
     ],
     collections: ["coastal", "fuerteventura", "nature"],
     productPath: "/product/29106517/fuerteventura-waves-matte-canvas-print-symphony-of-waves-framed-wall-art",
-    price: "52.23",
+    price: "46.85",
+    listingPrice: "52.23",
     priceCurrency: "USD",
     printMaterial: "Matte canvas",
     productFormat: "Framed matte canvas print",
@@ -963,6 +985,7 @@ export const artworks: Artwork[] = [
     artworkGroup: "symphony-of-waves",
     related: ["symphony-of-waves-framed", "symphony-of-waves"],
   },
+  ...shopAdditions,
 ];
 
 

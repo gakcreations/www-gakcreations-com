@@ -16,3 +16,5 @@
 - Primary header nav stays a single non-wrapping row (horizontal scroll on small screens); wrapping changed header height when web fonts loaded and shifted the whole page.
 - `/llms.txt` and the FAQ are generated from artwork records and `src/lib/store-facts.ts`; never hand-edit a static llms.txt in public/, so AI summaries can't drift from prices, formats or policies.
 - Shop-listing sizes and feature bullets live on artwork records (`listingSizes`, `listingFeatures`) copied from the live listing; omit "Available in N sizes" bullets because the listings' own counts contradict their size tables.
+- Artwork `price` is the lowest variant price in the shop listing (shown as "From …" and in the page's Offer); `listingPrice` is the price the listing shows when it opens and is what `/merchant-feed.xml` sends; why: Google compares the feed price with the landing page, while "From" must be the true minimum.
+- Every shop-listed artwork appears automatically in its collections' "Prints you can buy now" section via the `collections` slugs on its record; a collection's hand-written `works` list is editorial only.

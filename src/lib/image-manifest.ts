@@ -380,4 +380,247 @@ export const imageManifest: Record<string, ImageEntry> = {
     { "w": 1200, "webp": "/images/optimized/printify-waves-matte-canvas-1200.webp", "jpg": "/images/optimized/printify-waves-matte-canvas-1200.jpg" }
   ]
 },
+  "/images/printify/barcelona-where-maps-become-myths.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-barcelona-where-maps-become-myths-480.webp", "jpg": "/images/optimized/printify-barcelona-where-maps-become-myths-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-barcelona-where-maps-become-myths-800.webp", "jpg": "/images/optimized/printify-barcelona-where-maps-become-myths-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-barcelona-where-maps-become-myths-1200.webp", "jpg": "/images/optimized/printify-barcelona-where-maps-become-myths-1200.jpg" }
+  ]
+},
+  "/images/printify/barcelona-city-beneath-a-dream.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-barcelona-city-beneath-a-dream-480.webp", "jpg": "/images/optimized/printify-barcelona-city-beneath-a-dream-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-barcelona-city-beneath-a-dream-800.webp", "jpg": "/images/optimized/printify-barcelona-city-beneath-a-dream-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-barcelona-city-beneath-a-dream-1200.webp", "jpg": "/images/optimized/printify-barcelona-city-beneath-a-dream-1200.jpg" }
+  ]
+},
+  "/images/printify/map-that-dreamed-of-casa-batllo.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-map-that-dreamed-of-casa-batllo-480.webp", "jpg": "/images/optimized/printify-map-that-dreamed-of-casa-batllo-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-map-that-dreamed-of-casa-batllo-800.webp", "jpg": "/images/optimized/printify-map-that-dreamed-of-casa-batllo-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-map-that-dreamed-of-casa-batllo-1200.webp", "jpg": "/images/optimized/printify-map-that-dreamed-of-casa-batllo-1200.jpg" }
+  ]
+},
+  "/images/printify/the-listening-palm-fuerteventura.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-the-listening-palm-fuerteventura-480.webp", "jpg": "/images/optimized/printify-the-listening-palm-fuerteventura-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-the-listening-palm-fuerteventura-800.webp", "jpg": "/images/optimized/printify-the-listening-palm-fuerteventura-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-the-listening-palm-fuerteventura-1200.webp", "jpg": "/images/optimized/printify-the-listening-palm-fuerteventura-1200.jpg" }
+  ]
+},
+  "/images/printify/blue-breath-of-the-islands-bahamas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-blue-breath-of-the-islands-bahamas-480.webp", "jpg": "/images/optimized/printify-blue-breath-of-the-islands-bahamas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-blue-breath-of-the-islands-bahamas-800.webp", "jpg": "/images/optimized/printify-blue-breath-of-the-islands-bahamas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-blue-breath-of-the-islands-bahamas-1200.webp", "jpg": "/images/optimized/printify-blue-breath-of-the-islands-bahamas-1200.jpg" }
+  ]
+},
+  "/images/printify/fragments-of-an-infinite-shore-bahamas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-fragments-of-an-infinite-shore-bahamas-480.webp", "jpg": "/images/optimized/printify-fragments-of-an-infinite-shore-bahamas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-fragments-of-an-infinite-shore-bahamas-800.webp", "jpg": "/images/optimized/printify-fragments-of-an-infinite-shore-bahamas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-fragments-of-an-infinite-shore-bahamas-1200.webp", "jpg": "/images/optimized/printify-fragments-of-an-infinite-shore-bahamas-1200.jpg" }
+  ]
+},
+  "/images/printify/fragments-of-an-infinite-shore-canvas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-fragments-of-an-infinite-shore-canvas-480.webp", "jpg": "/images/optimized/printify-fragments-of-an-infinite-shore-canvas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-fragments-of-an-infinite-shore-canvas-800.webp", "jpg": "/images/optimized/printify-fragments-of-an-infinite-shore-canvas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-fragments-of-an-infinite-shore-canvas-1200.webp", "jpg": "/images/optimized/printify-fragments-of-an-infinite-shore-canvas-1200.jpg" }
+  ]
+},
+  "/images/printify/bahamas-tropical-shores-and-breeze.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-bahamas-tropical-shores-and-breeze-480.webp", "jpg": "/images/optimized/printify-bahamas-tropical-shores-and-breeze-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-bahamas-tropical-shores-and-breeze-800.webp", "jpg": "/images/optimized/printify-bahamas-tropical-shores-and-breeze-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-bahamas-tropical-shores-and-breeze-1200.webp", "jpg": "/images/optimized/printify-bahamas-tropical-shores-and-breeze-1200.jpg" }
+  ]
+},
+  "/images/printify/bahamas-tropical-shores-canvas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-bahamas-tropical-shores-canvas-480.webp", "jpg": "/images/optimized/printify-bahamas-tropical-shores-canvas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-bahamas-tropical-shores-canvas-800.webp", "jpg": "/images/optimized/printify-bahamas-tropical-shores-canvas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-bahamas-tropical-shores-canvas-1200.webp", "jpg": "/images/optimized/printify-bahamas-tropical-shores-canvas-1200.jpg" }
+  ]
+},
+  "/images/printify/the-bahamas-atlantic-ocean-travel-poster.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-the-bahamas-atlantic-ocean-travel-poster-480.webp", "jpg": "/images/optimized/printify-the-bahamas-atlantic-ocean-travel-poster-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-the-bahamas-atlantic-ocean-travel-poster-800.webp", "jpg": "/images/optimized/printify-the-bahamas-atlantic-ocean-travel-poster-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-the-bahamas-atlantic-ocean-travel-poster-1200.webp", "jpg": "/images/optimized/printify-the-bahamas-atlantic-ocean-travel-poster-1200.jpg" }
+  ]
+},
+  "/images/printify/notes-from-a-tidal-paradise-bahamas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-notes-from-a-tidal-paradise-bahamas-480.webp", "jpg": "/images/optimized/printify-notes-from-a-tidal-paradise-bahamas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-notes-from-a-tidal-paradise-bahamas-800.webp", "jpg": "/images/optimized/printify-notes-from-a-tidal-paradise-bahamas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-notes-from-a-tidal-paradise-bahamas-1200.webp", "jpg": "/images/optimized/printify-notes-from-a-tidal-paradise-bahamas-1200.jpg" }
+  ]
+},
+  "/images/printify/notes-from-a-tidal-paradise-canvas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-notes-from-a-tidal-paradise-canvas-480.webp", "jpg": "/images/optimized/printify-notes-from-a-tidal-paradise-canvas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-notes-from-a-tidal-paradise-canvas-800.webp", "jpg": "/images/optimized/printify-notes-from-a-tidal-paradise-canvas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-notes-from-a-tidal-paradise-canvas-1200.webp", "jpg": "/images/optimized/printify-notes-from-a-tidal-paradise-canvas-1200.jpg" }
+  ]
+},
+  "/images/printify/vintage-music-under-the-casuarina-tree.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-vintage-music-under-the-casuarina-tree-480.webp", "jpg": "/images/optimized/printify-vintage-music-under-the-casuarina-tree-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-vintage-music-under-the-casuarina-tree-800.webp", "jpg": "/images/optimized/printify-vintage-music-under-the-casuarina-tree-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-vintage-music-under-the-casuarina-tree-1200.webp", "jpg": "/images/optimized/printify-vintage-music-under-the-casuarina-tree-1200.jpg" }
+  ]
+},
+  "/images/printify/vintage-music-under-the-casuarina-canvas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-vintage-music-under-the-casuarina-canvas-480.webp", "jpg": "/images/optimized/printify-vintage-music-under-the-casuarina-canvas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-vintage-music-under-the-casuarina-canvas-800.webp", "jpg": "/images/optimized/printify-vintage-music-under-the-casuarina-canvas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-vintage-music-under-the-casuarina-canvas-1200.webp", "jpg": "/images/optimized/printify-vintage-music-under-the-casuarina-canvas-1200.jpg" }
+  ]
+},
+  "/images/printify/bahamian-reverie-under-casuarina-tree.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-bahamian-reverie-under-casuarina-tree-480.webp", "jpg": "/images/optimized/printify-bahamian-reverie-under-casuarina-tree-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-bahamian-reverie-under-casuarina-tree-800.webp", "jpg": "/images/optimized/printify-bahamian-reverie-under-casuarina-tree-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-bahamian-reverie-under-casuarina-tree-1200.webp", "jpg": "/images/optimized/printify-bahamian-reverie-under-casuarina-tree-1200.jpg" }
+  ]
+},
+  "/images/printify/bahamian-reverie-casuarina-canvas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-bahamian-reverie-casuarina-canvas-480.webp", "jpg": "/images/optimized/printify-bahamian-reverie-casuarina-canvas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-bahamian-reverie-casuarina-canvas-800.webp", "jpg": "/images/optimized/printify-bahamian-reverie-casuarina-canvas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-bahamian-reverie-casuarina-canvas-1200.webp", "jpg": "/images/optimized/printify-bahamian-reverie-casuarina-canvas-1200.jpg" }
+  ]
+},
+  "/images/printify/tempietto-del-bramante-rome.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-tempietto-del-bramante-rome-480.webp", "jpg": "/images/optimized/printify-tempietto-del-bramante-rome-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-tempietto-del-bramante-rome-800.webp", "jpg": "/images/optimized/printify-tempietto-del-bramante-rome-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-tempietto-del-bramante-rome-1200.webp", "jpg": "/images/optimized/printify-tempietto-del-bramante-rome-1200.jpg" }
+  ]
+},
+  "/images/printify/arch-of-time-and-wind.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-arch-of-time-and-wind-480.webp", "jpg": "/images/optimized/printify-arch-of-time-and-wind-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-arch-of-time-and-wind-800.webp", "jpg": "/images/optimized/printify-arch-of-time-and-wind-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-arch-of-time-and-wind-1200.webp", "jpg": "/images/optimized/printify-arch-of-time-and-wind-1200.jpg" }
+  ]
+},
+  "/images/printify/arch-of-time-and-poetry.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-arch-of-time-and-poetry-480.webp", "jpg": "/images/optimized/printify-arch-of-time-and-poetry-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-arch-of-time-and-poetry-800.webp", "jpg": "/images/optimized/printify-arch-of-time-and-poetry-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-arch-of-time-and-poetry-1200.webp", "jpg": "/images/optimized/printify-arch-of-time-and-poetry-1200.jpg" }
+  ]
+},
+  "/images/printify/the-door-to-the-sea-fuerteventura.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-the-door-to-the-sea-fuerteventura-480.webp", "jpg": "/images/optimized/printify-the-door-to-the-sea-fuerteventura-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-the-door-to-the-sea-fuerteventura-800.webp", "jpg": "/images/optimized/printify-the-door-to-the-sea-fuerteventura-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-the-door-to-the-sea-fuerteventura-1200.webp", "jpg": "/images/optimized/printify-the-door-to-the-sea-fuerteventura-1200.jpg" }
+  ]
+},
+  "/images/printify/the-door-to-the-sea-canvas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-the-door-to-the-sea-canvas-480.webp", "jpg": "/images/optimized/printify-the-door-to-the-sea-canvas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-the-door-to-the-sea-canvas-800.webp", "jpg": "/images/optimized/printify-the-door-to-the-sea-canvas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-the-door-to-the-sea-canvas-1200.webp", "jpg": "/images/optimized/printify-the-door-to-the-sea-canvas-1200.jpg" }
+  ]
+},
+  "/images/printify/where-the-island-remembers-the-sea.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-where-the-island-remembers-the-sea-480.webp", "jpg": "/images/optimized/printify-where-the-island-remembers-the-sea-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-where-the-island-remembers-the-sea-800.webp", "jpg": "/images/optimized/printify-where-the-island-remembers-the-sea-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-where-the-island-remembers-the-sea-1200.webp", "jpg": "/images/optimized/printify-where-the-island-remembers-the-sea-1200.jpg" }
+  ]
+},
+  "/images/printify/where-the-island-remembers-the-sea-canvas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-where-the-island-remembers-the-sea-canvas-480.webp", "jpg": "/images/optimized/printify-where-the-island-remembers-the-sea-canvas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-where-the-island-remembers-the-sea-canvas-800.webp", "jpg": "/images/optimized/printify-where-the-island-remembers-the-sea-canvas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-where-the-island-remembers-the-sea-canvas-1200.webp", "jpg": "/images/optimized/printify-where-the-island-remembers-the-sea-canvas-1200.jpg" }
+  ]
+},
+  "/images/printify/map-of-dreams-fuerteventura.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-map-of-dreams-fuerteventura-480.webp", "jpg": "/images/optimized/printify-map-of-dreams-fuerteventura-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-map-of-dreams-fuerteventura-800.webp", "jpg": "/images/optimized/printify-map-of-dreams-fuerteventura-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-map-of-dreams-fuerteventura-1200.webp", "jpg": "/images/optimized/printify-map-of-dreams-fuerteventura-1200.jpg" }
+  ]
+},
+  "/images/printify/map-of-dreams-fuerteventura-canvas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-map-of-dreams-fuerteventura-canvas-480.webp", "jpg": "/images/optimized/printify-map-of-dreams-fuerteventura-canvas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-map-of-dreams-fuerteventura-canvas-800.webp", "jpg": "/images/optimized/printify-map-of-dreams-fuerteventura-canvas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-map-of-dreams-fuerteventura-canvas-1200.webp", "jpg": "/images/optimized/printify-map-of-dreams-fuerteventura-canvas-1200.jpg" }
+  ]
+},
+  "/images/printify/the-sea-within-the-map-fuerteventura.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-the-sea-within-the-map-fuerteventura-480.webp", "jpg": "/images/optimized/printify-the-sea-within-the-map-fuerteventura-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-the-sea-within-the-map-fuerteventura-800.webp", "jpg": "/images/optimized/printify-the-sea-within-the-map-fuerteventura-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-the-sea-within-the-map-fuerteventura-1200.webp", "jpg": "/images/optimized/printify-the-sea-within-the-map-fuerteventura-1200.jpg" }
+  ]
+},
+  "/images/printify/the-sea-within-the-map-canvas.jpg": {
+  "width": 1200,
+  "height": 1200,
+  "variants": [
+    { "w": 480, "webp": "/images/optimized/printify-the-sea-within-the-map-canvas-480.webp", "jpg": "/images/optimized/printify-the-sea-within-the-map-canvas-480.jpg" },
+    { "w": 800, "webp": "/images/optimized/printify-the-sea-within-the-map-canvas-800.webp", "jpg": "/images/optimized/printify-the-sea-within-the-map-canvas-800.jpg" },
+    { "w": 1200, "webp": "/images/optimized/printify-the-sea-within-the-map-canvas-1200.webp", "jpg": "/images/optimized/printify-the-sea-within-the-map-canvas-1200.jpg" }
+  ]
+},
 };

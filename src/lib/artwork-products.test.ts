@@ -16,7 +16,7 @@ describe("listing-specific product material", () => {
     assert.equal(node["@type"], "Product");
     if (!("offers" in node)) throw new Error("Missing canvas offer");
     assert.equal(node.material, "Matte canvas");
-    assert.equal(node.offers.price, "52.23");
+    assert.equal(node.offers.price, "46.85");
     assert.equal(node.offers.priceCurrency, "USD");
     assert.equal(node.offers.url, "https://artprints.gakcreations.com/product/29106517/fuerteventura-waves-matte-canvas-print-symphony-of-waves-framed-wall-art");
   });
@@ -31,7 +31,7 @@ describe("listing-specific product material", () => {
     assert.deepEqual(node.additionalProperty.find((p) => p.name === "Presentation"), {
       "@type": "PropertyValue", name: "Presentation", value: "Framed paper poster (matte black pinewood frame)",
     });
-    assert.equal(node.offers.price, "270.60");
+    assert.equal(node.offers.price, "100.73");
     assert.equal(node.offers.url, "https://artprints.gakcreations.com/product/28619889/cathedral-saint-pierre-saintes-france-framed-paper-poster");
   });
 
@@ -96,8 +96,15 @@ describe("artwork search and filters", () => {
     assert.ok(found.includes("cathedrale-saint-pierre-saintes"));
   });
 
-  test("the canvas filter returns only the canvas edition", () => {
-    assert.deepEqual(filterArtworks(artworks, { format: "canvas" }).map((a) => a.slug), ["waves-matte-canvas"]);
+  test("the canvas filter returns only canvas listings", () => {
+    const found = filterArtworks(artworks, { format: "canvas" });
+    assert.equal(found.length, 10);
+    assert.ok(found.every((a) => /canvas/i.test(a.printMaterial ?? "")));
+  });
+
+  test("'bahamas' and 'caribbean' find the twelve Bahamas listings", () => {
+    assert.equal(filterArtworks(artworks, { q: "bahamas" }).length, 12);
+    assert.equal(filterArtworks(artworks, { q: "caribbean" }).length, 12);
   });
 
   test("the enquiry filter returns the five drawings not in the shop", () => {
@@ -108,7 +115,31 @@ describe("artwork search and filters", () => {
 describe("AI summary (llms.txt)", () => {
   test("lists every shop print with USD prices and makes no museum-grade claim", () => {
     const txt = buildLlmsTxt();
-    assert.match(txt, /16 prints are listed in the shop, priced from \$29\.99 to \$321\.85/);
+    assert.match(txt, /43 prints are listed in the shop, priced from \$23\.94 to \$165\.83/);
     assert.doesNotMatch(txt, /museum-grade|€/i);
+  });
+});
+
+describe("shop prices", () => {
+  test("every listing shows its lowest price and feeds its opening price to Google", () => {
+    for (const a of artworks.filter((x) => x.productPath)) {
+      assert.ok(Number(a.price) > 0, `${a.slug} needs a from-price`);
+      assert.ok(Number(a.listingPrice) >= Number(a.price), `${a.slug}: opening price below from-price`);
+    }
+    const erosion = getArtwork("erosion-gate-fuerteventura");
+    assert.equal(erosion?.price, "59.33");
+    assert.equal(erosion?.listingPrice, "321.85");
+  });
+
+  test("all 43 shop listings have unique SKUs, pages and listing links", () => {
+    const listed = artworks.filter((a) => a.productPath);
+    assert.equal(listed.length, 43);
+    for (const key of ["sku", "slug", "productPath"] as const) {
+      assert.equal(new Set(listed.map((a) => a[key])).size, 43, `duplicate ${key}`);
+    }
+  });
+
+  test("US-only listings say so", () => {
+    assert.match(getArtwork("the-listening-palm-fuerteventura")?.shippingNote ?? "", /United States/);
   });
 });

@@ -46,7 +46,7 @@ export const Route = createFileRoute("/merchant-feed.xml")({
               `      <g:image_link>${xmlEscape(imageUrl(a.image))}</g:image_link>`,
               `      <g:availability>in_stock</g:availability>`,
               `      <g:condition>new</g:condition>`,
-              `      <g:price>${a.price} ${a.priceCurrency}</g:price>`,
+              `      <g:price>${a.listingPrice ?? a.price} ${a.priceCurrency}</g:price>`,
               `      <g:brand>${xmlEscape(SITE_NAME)}</g:brand>`,
               `      <g:identifier_exists>no</g:identifier_exists>`,
               `      <g:google_product_category>${xmlEscape(GOOGLE_CATEGORY)}</g:google_product_category>`,
