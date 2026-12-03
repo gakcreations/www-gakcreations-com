@@ -59,7 +59,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@lovable.dev/vite-tanstack-config": "2.27.1",
+    "@lovable.dev/vite-tanstack-config": "2.28.0",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "^26.4.1",
     "@types/react": "^19",
