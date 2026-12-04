@@ -155,7 +155,11 @@ function AboutPage() {
             </p>
             <p>
               GAK Creations grew out of exactly that habit. Not a portfolio of commissions, but an ongoing
-              archive of places drawn from observation: Romanesque abbeys in western France, Gaudí's curves and
+              archive of places drawn from observation:{" "}
+              <Link to="/collections/$slug" params={{ slug: "architecture" }} className="underline hover:text-ink">
+                Romanesque abbeys in western France
+              </Link>
+              , Gaudí's curves and
               Bilbao's titanium in northern Spain, whitewashed chapels and volcanic ground on Fuerteventura,
               and the boats and harbour walls of the Atlantic coast.
             </p>

@@ -22,6 +22,8 @@ export interface BuyerGuide {
   picks: string[];
   ctaHeading: string;
   ctaLabel: string;
+  /** Collection slug this guide draws on most; adds a link to its buyable prints. */
+  collection?: string;
 }
 
 const ABBAYE = "/images/Abbaye Aux Dames Saintes France.jpg";
@@ -289,6 +291,7 @@ export const guides: BuyerGuide[] = [
       "church-of-san-juan-bautista-de-banos",
     ],
     ctaHeading: "Choose a print for the office",
+    collection: "architecture",
     ctaLabel: "Shop office prints",
   },
   {
@@ -375,6 +378,7 @@ export const guides: BuyerGuide[] = [
       "erosion-gate-fuerteventura",
     ],
     ctaHeading: "Build a hallway set",
+    collection: "architecture",
     ctaLabel: "Shop prints for a run",
   },
   {
@@ -462,6 +466,7 @@ export const guides: BuyerGuide[] = [
       "cathedrale-saint-pierre-saintes",
     ],
     ctaHeading: "Find a gift for an architect",
+    collection: "architecture",
     ctaLabel: "Shop architectural prints",
   },
   {

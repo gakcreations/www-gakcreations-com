@@ -3,7 +3,8 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { ResponsiveImage, handleImageError } from "@/components/ResponsiveImage";
 import { StudioListSection } from "@/components/StudioListForm";
 import type { BuyerGuide as BuyerGuideData } from "@/data/guides";
-import { formatFromPrice, getArtwork } from "@/data/artworks";
+import { artworksInCollection, formatFromPrice, getArtwork } from "@/data/artworks";
+import { getCollection } from "@/data/collections";
 import {
   seoMeta,
   canonical,
@@ -88,6 +89,10 @@ export function guideHead(guide: BuyerGuideData) {
 
 export function BuyerGuidePage({ guide }: { guide: BuyerGuideData }) {
   const picks = guide.picks.map((slug) => getArtwork(slug)).filter(Boolean);
+  const collection = guide.collection ? getCollection(guide.collection) : undefined;
+  const collectionCount = collection
+    ? artworksInCollection(collection.slug).filter((a) => a.productPath && a.price).length
+    : 0;
 
   return (
     <div className="min-h-screen bg-paper text-ink font-body">
@@ -180,6 +185,20 @@ export function BuyerGuidePage({ guide }: { guide: BuyerGuideData }) {
                 </li>
               ))}
             </ul>
+            {collection && collectionCount > 0 && (
+              <p className="mt-10 border-t border-ink/15 pt-6 text-base leading-relaxed text-ink-soft">
+                Want more to choose from?{" "}
+                <Link
+                  to="/collections/$slug"
+                  params={{ slug: collection.slug }}
+                  hash="buy-now"
+                  className="underline hover:text-ink"
+                >
+                  See all {collectionCount} prints in the {collection.name} collection
+                </Link>
+                , each with its own price and sizes.
+              </p>
+            )}
           </section>
 
           <section className="mt-16" aria-labelledby="faq">
