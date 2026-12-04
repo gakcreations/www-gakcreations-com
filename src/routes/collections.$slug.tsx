@@ -118,14 +118,24 @@ function CollectionPage() {
               <p className="mt-8 max-w-md text-base leading-relaxed text-ink-soft md:text-lg">
                 {c.lede}
               </p>
-              <a
-                href={SHOP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-10 inline-flex items-center gap-3 bg-ink px-7 py-4 text-sm font-medium uppercase tracking-[0.2em] text-paper transition hover:bg-ink-soft"
-              >
-                Shop this collection <span>→</span>
-              </a>
+              {shopPrints.length > 0 ? (
+                <a
+                  href="#buy-now"
+                  className="mt-10 inline-flex items-center gap-3 bg-ink px-7 py-4 text-sm font-medium uppercase tracking-[0.2em] text-paper transition hover:bg-ink-soft"
+                >
+                  See {shopPrints.length} prints you can buy{" "}
+                  <span aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <a
+                  href={SHOP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-10 inline-flex items-center gap-3 bg-ink px-7 py-4 text-sm font-medium uppercase tracking-[0.2em] text-paper transition hover:bg-ink-soft"
+                >
+                  Shop this collection <span>→</span>
+                </a>
+              )}
             </div>
             <figure className="md:col-span-7">
               <ResponsiveImage
@@ -219,7 +229,7 @@ function CollectionPage() {
         </section>
 
         {shopPrints.length > 0 && (
-          <section className="border-b border-ink/15">
+          <section id="buy-now" className="scroll-mt-24 border-b border-ink/15">
             <div className="mx-auto max-w-[1400px] px-6 py-16 md:px-12 md:py-24">
               <h2 className="font-display text-4xl md:text-5xl">
                 Prints you can <em className="font-light">buy now</em>

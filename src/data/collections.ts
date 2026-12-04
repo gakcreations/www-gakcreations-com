@@ -36,12 +36,12 @@ export const collections: Collection[] = [
   {
     slug: "architecture",
     name: "Architecture",
-    seoTitle: "Architectural Drawing Prints & Building Art | GAK Creations",
+    seoTitle: "Architectural Prints: Abbeys, Gaudí & Paris | GAK Creations",
     seoDescription:
-      "Hand-drawn architectural prints by architect Gerald Allen Knowles: French abbeys, Spanish churches and modern landmarks. Made to order, shipped worldwide.",
+      "Browse architectural drawing prints by architect Gerald Allen Knowles: Saintes abbeys, Gaudí's Barcelona, Paris, Bilbao and Lanzarote. Framed, canvas and paper.",
     eyebrow: "Collection N° 01",
     heading: "Architecture",
-    lede: "Measured line, weathered stone, and the light that moves across a façade over the course of a morning.",
+    lede: "Architectural drawings in ink, wash and collage by an architect: the Romanesque abbeys of Saintes, Gaudí's Barcelona, Paris landmarks and the Guggenheim Bilbao, each available as a print.",
     keywords: [
       "architectural art prints",
       "architectural drawing prints",
@@ -58,9 +58,17 @@ export const collections: Collection[] = [
       "The Architecture collection is where GAK Creations begins. Gerald Allen Knowles trained as an architect before he ever thought of himself as an artist, and that training never left the hand. Each drawing in this collection starts the way a building starts — with a horizon, a datum, a set of light construction lines that measure the world before anything is committed to it. Many of those working lines are deliberately left visible in the finished piece, because they are the honest record of how a place was understood.",
       "What follows the measuring is slower. A wash of diluted ink finds the shadow beneath a cornice. A dry brush catches the grain of limestone that has been standing since the eleventh century. The drawings are not renderings and they are not blueprints; they sit in the space between observation and memory, where a building stops being a structure and becomes a place you once stood in.",
       "The subjects range across a working lifetime of travel. Romanesque abbeys in south-west France, brick and stone churches on the Castilian plain, titanium curves in Bilbao that answer the river rather than the street. Set beside one another they make an argument: that a Gothic buttress and a Gehry curve are both solutions to the same quiet problem of how mass meets light.",
-      "As fine art prints, these works were chosen carefully. Architectural drawing rewards scale — the larger the print, the more the construction lines and the tooth of the paper come forward. On matte fine art paper, the wash retains its softness and the graphite retains its bite.",
+      "This is the place to browse buildings only. The full archive holds every GAK Creations piece, including coasts, landscapes and travel collages; the Architecture collection gathers just the churches, abbeys, châteaux, museums and city views. Architectural drawing rewards scale — the larger the print, the more the construction lines come forward — so each print's own page lists the sizes its shop listing offers.",
     ],
     sections: [
+      {
+        heading: "What you will find in the Architecture collection",
+        paragraphs: [
+          "Saintes, in south-west France, is the largest group: the Abbaye aux Dames and its bell tower, the Cathédrale Saint-Pierre, the crypt and spire of Saint-Eutrope, the Roman Arch of Germanicus and the amphitheatre, Les Arènes. Barcelona follows with Gaudí's Casa Batlló — façade, tower and rooftop — and the colonnade of Parc Güell. Paris is drawn through the nave of Notre-Dame, the Panthéon dome, Place des Vosges, Place Vendôme, the Palais Royal and Parc de la Villette.",
+          "Beyond those three cities there are the staircase of the Château de Blois and the Château de Chambord, the gateway and Chapelle Saint-Roch in Conques, the Guggenheim Museum Bilbao, the Visigothic Basílica de San Juan de Baños, Bramante's Tempietto in Rome, and the Parroquia de San Ginés and Salinas de Janubio on Lanzarote. A studio series of urban collages — city fragments, grids and windows — sits alongside the drawings made on location.",
+          "Most works are offered in more than one format, each with its own shop listing: watercolour paper prints, matte posters, mounted prints, framed posters and canvases. Two of the drawings are also sold as fleece blankets. The price shown under each print is the lowest size and finish in that listing.",
+        ],
+      },
       {
         heading: "Techniques behind the architectural drawings",
         paragraphs: [
@@ -135,7 +143,7 @@ export const collections: Collection[] = [
       "The Coastal collection is the quietest work in the archive. It was made along the edges of the Atlantic and the Mediterranean, in the hours when harbours are least photogenic and most themselves — early, grey, half-awake, with the boats out of the water and the light still deciding what kind of day it intends to be.",
       "An architect's eye does not switch off at the shoreline. These drawings treat a hull as a structure: a keel is a spine, a gunwale is a datum line, a mooring rope is a diagonal brace holding a composition in tension. That is why the coastal work reads as calm rather than sentimental. There is no attempt at drama in the water. The sea is usually a flat wash and the interest is left to the geometry sitting on top of it.",
       "Colour in this collection is deliberately narrow. Payne's grey, indigo, a chalked-out white, and one insistent boat blue that recurs across the series like a signature. When ochre appears it is the harbour wall; when green appears it is the plant life that grows where nobody maintains anything. That restraint is what allows coastal prints to sit in a room without shouting at it.",
-      "These are the pieces buyers most often choose for bedrooms, bathrooms and long hallways — spaces where the eye wants somewhere to rest. Printed on matte fine art paper, the washes stay soft and the whites stay paper-white rather than turning grey.",
+      "These are the pieces buyers most often choose for bedrooms, bathrooms and long hallways — spaces where the eye wants somewhere to rest.",
     ],
     sections: [
       {
