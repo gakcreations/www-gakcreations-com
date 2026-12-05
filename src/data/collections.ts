@@ -398,7 +398,7 @@ export const collections: Collection[] = [
     name: "Nature & Landscape",
     seoTitle: "Nature & Landscape Art Prints | GAK Creations",
     seoDescription:
-      "Nature and landscape art prints by Gerald Allen Knowles: volcanic terrain, coastal palms and Atlantic skies. Made to order and shipped worldwide.",
+      "Nature and landscape art prints by Gerald Allen Knowles: natural rock arches, volcanic terrain, coastal palms and Atlantic skies. Made to order.",
     eyebrow: "Collection N° 06",
     heading: "Nature & Landscape",
     lede: "Ground, growth and weather — the parts of a place that were there before the building arrived.",
@@ -410,9 +410,9 @@ export const collections: Collection[] = [
       "organic contemporary wall art",
       "watercolour landscape print",
     ],
-    hero: FUERTEVENTURA,
+    hero: "/images/printify/arch-of-time-and-wind.jpg",
     heroAlt:
-      "Landscape art print of volcanic terrain and an isolated chapel in the Canary Islands, painted in ink and watercolour wash",
+      "Arch of Time and Wind: a natural rock arch drawn in black ink over a page of old printed text by Gerald Allen Knowles",
     body: [
       "Nature enters this archive the way it enters a site survey — as the condition everything else has to answer to. These works give the ground, the plant life and the sky the same attention the buildings usually get, and in several pieces the building is reduced to a small white mark placed to prove the scale of everything around it.",
       "The drawing method stays consistent. Terrain is set out in planes rather than in outlines, so a hillside is described by how it turns towards or away from the light. Vegetation is drawn as structure: a stand of tall plants has a rhythm and a spacing, and getting those right matters far more than getting individual leaves right.",
