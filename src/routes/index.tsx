@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 
 import { collections } from "@/data/collections";
 import { artworks, formatFromPrice, homepageFeaturedArtworks } from "@/data/artworks";
+import { artworkName, formatLabel } from "@/lib/artwork-display";
+import { DispatchNote } from "@/components/DispatchNote";
 import { getShopUrl, trackPrintifyClick } from "@/lib/analytics";
 import { FromPrice } from "@/components/CollectorPreferences";
 import { journal } from "@/data/journal";
@@ -427,12 +429,12 @@ function FeaturedWorks() {
                 </Link>
                 <div className="mt-5 border-b border-ink/20 pb-5">
                   {collection && <p className="eyebrow">{collection.name}</p>}
-                  <h3 className="font-display text-2xl md:text-3xl">{art.title}</h3>
+                  <h3 className="font-display text-2xl md:text-3xl">{artworkName(art.title)}</h3>
                   <p className="mt-2 text-xs uppercase tracking-[0.2em] text-ink-soft">
                     {art.medium} · {art.place}
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-ink-soft">{art.description}</p>
-                  {fromPrice && <p className="mt-4 font-display text-xl text-ink"><FromPrice of={art} /></p>}
+                  {fromPrice && <p className="mt-4 font-display text-xl text-ink"><FromPrice of={art} />{formatLabel(art) && <span className="font-body text-sm text-ink-soft"> · {formatLabel(art)}</span>}</p>}
                   <div className="mt-6 flex flex-wrap gap-4">
                     <a
                       href={getShopUrl(art.slug, art.productPath)}
@@ -451,6 +453,7 @@ function FeaturedWorks() {
                       Print details
                     </Link>
                   </div>
+                  <DispatchNote className="mt-4" />
                 </div>
               </article>
             );
@@ -493,11 +496,11 @@ function NewArtworks() {
                     onError={handleImageError}
                   />
                 </div>
-                <h3 className="mt-4 font-display text-xl md:text-2xl">{a.title}</h3>
+                <h3 className="mt-4 font-display text-xl md:text-2xl">{artworkName(a.title)}</h3>
                 <p className="mt-2 text-[0.65rem] uppercase tracking-[0.2em] text-ink-soft">
                   {a.medium} · {a.place}
                 </p>
-                {formatFromPrice(a) && <p className="mt-2 text-sm text-ink"><FromPrice of={a} /></p>}
+                {formatFromPrice(a) && <p className="mt-2 text-sm text-ink"><FromPrice of={a} />{formatLabel(a) && <span className="text-ink-soft"> · {formatLabel(a)}</span>}</p>}
               </Link>
             </li>
           ))}

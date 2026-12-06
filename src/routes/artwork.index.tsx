@@ -1,3 +1,4 @@
+import { artworkName, formatLabel } from "@/lib/artwork-display";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
@@ -263,14 +264,14 @@ function ArtworkIndex() {
                       />
                     </div>
                     <div className="mt-5 border-b border-ink/20 pb-5">
-                      <h2 className="font-display text-2xl md:text-3xl">{a.title}</h2>
+                      <h2 className="font-display text-2xl md:text-3xl">{artworkName(a.title)}</h2>
                       <p className="mt-2 text-xs uppercase tracking-[0.2em] text-ink-soft">
                         {a.medium} · {a.place}
                       </p>
                       <p className="mt-4 text-sm leading-relaxed text-ink-soft">{a.description}</p>
                       <p className="mt-4 text-sm text-ink">
                         {formatFromPrice(a) ? <FromPrice of={a} /> : "Not in the shop yet · ask about a print"}
-                        {a.productFormat && <span className="text-ink-soft"> · {a.productFormat}</span>}
+                        {formatLabel(a) && <span className="text-ink-soft"> · {formatLabel(a)}</span>}
                       </p>
                     </div>
                   </Link>

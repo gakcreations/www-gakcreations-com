@@ -4,6 +4,7 @@ import { ResponsiveImage, handleImageError } from "@/components/ResponsiveImage"
 import { StudioListSection } from "@/components/StudioListForm";
 import type { BuyerGuide as BuyerGuideData } from "@/data/guides";
 import { artworksInCollection, formatFromPrice, getArtwork } from "@/data/artworks";
+import { artworkName, formatLabel } from "@/lib/artwork-display";
 import { FromPrice } from "@/components/CollectorPreferences";
 import { getCollection } from "@/data/collections";
 import {
@@ -176,13 +177,13 @@ export function BuyerGuidePage({ guide }: { guide: BuyerGuideData }) {
                       className="aspect-[4/5] w-full object-cover"
                       onError={handleImageError}
                     />
-                    <h3 className="mt-4 font-display text-lg group-hover:underline">{a!.title}</h3>
+                    <h3 className="mt-4 font-display text-lg group-hover:underline">{artworkName(a!.title)}</h3>
                   </Link>
                   <p className="mt-2 text-xs uppercase tracking-[0.2em] text-ink-soft">
                     {a!.medium} · {a!.place}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-ink-soft">{a!.description}</p>
-                  {formatFromPrice(a!) && <p className="mt-3 font-display text-lg text-ink"><FromPrice of={a!} /></p>}
+                  {formatFromPrice(a!) && <p className="mt-3 font-display text-lg text-ink"><FromPrice of={a!} />{formatLabel(a!) && <span className="font-body text-sm text-ink-soft"> · {formatLabel(a!)}</span>}</p>}
                 </li>
               ))}
             </ul>

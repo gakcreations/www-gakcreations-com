@@ -24,6 +24,8 @@ import {
   ARTIST_NAME,
   CONTACT_EMAIL,
 } from "@/lib/seo";
+import { artworkName, formatLabel } from "@/lib/artwork-display";
+import { DispatchNote } from "@/components/DispatchNote";
 import { getShopUrl, trackPrintEnquiry, trackPrintifyClick } from "@/lib/analytics";
 
 export const Route = createFileRoute("/artwork/$slug")({
@@ -166,7 +168,7 @@ function ArtworkPage() {
             </li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="text-ink">
-              {a.title}
+              {artworkName(a.title)}
             </li>
           </ol>
         </nav>
@@ -188,7 +190,7 @@ function ArtworkPage() {
                   onError={handleImageError}
                 />
                 <figcaption className="mt-4 text-[0.7rem] uppercase tracking-[0.2em] text-ink-soft">
-                  {a.title} · {a.medium} · {a.place}
+                  {artworkName(a.title)} · {a.medium} · {a.place}
                 </figcaption>
               </figure>
               </ArtworkViewer>
@@ -196,7 +198,7 @@ function ArtworkPage() {
 
               <div className="md:col-span-5">
                 <p className="eyebrow">{a.year}</p>
-                <h1 className="mt-6 font-display text-4xl leading-[1.02] md:text-6xl">{a.title}</h1>
+                <h1 className="mt-6 font-display text-4xl leading-[1.02] md:text-6xl">{artworkName(a.title)}</h1>
                 <div className="rule-line mt-8 w-16" />
                 <p className="mt-8 text-base leading-relaxed text-ink-soft md:text-lg">
                   {a.description}
@@ -224,8 +226,7 @@ function ArtworkPage() {
                   </p>
                   <ul className="mt-4 space-y-2 text-sm leading-relaxed text-ink-soft">
                     {a.productFormat ? <>
-                      <li>· {a.productFormat}</li>
-                      <li>· {isWallArt ? "Printed on" : "Material:"} {a.printMaterial?.toLowerCase()}</li>
+                                            <li>· {isWallArt ? "Printed on" : "Material:"} {a.printMaterial?.toLowerCase()}</li>
                       <li>· {sizeSummary ? `Sizes: ${sizeSummary}` : "Available sizes are shown in this print’s shop listing"}</li>
                     </> : <>
                       <li>· Size, paper and frame options are shown in this print’s shop listing</li>
@@ -234,6 +235,32 @@ function ArtworkPage() {
                     <li>· Made in 2–7 business days, then delivered in 4–30 business days depending on country</li>
                     <li>· Defects reported within 30 days are replaced or refunded</li>
                   </ul>
+                  {a.productFormat && (
+                    <div role="group" aria-label="Format" className="mt-6 border-t border-ink/15 pt-5">
+                      <p className="text-[0.65rem] uppercase tracking-[0.25em] text-ink-soft">Format</p>
+                      <ul className="mt-3 space-y-2 text-sm">
+                        <li
+                          aria-current="true"
+                          className="flex items-baseline justify-between gap-4 border border-ink px-4 py-3 text-ink"
+                        >
+                          <span>{a.productFormat}</span>
+                          <span className="whitespace-nowrap text-ink-soft"><FromPrice of={a} /></span>
+                        </li>
+                        {editions.map((e) => (
+                          <li key={e.slug}>
+                            <Link
+                              to="/artwork/$slug"
+                              params={{ slug: e.slug }}
+                              className="flex items-baseline justify-between gap-4 border border-ink/20 px-4 py-3 transition hover:border-ink"
+                            >
+                              <span>{e.productFormat ?? artworkName(e.title)}</span>
+                              <span className="whitespace-nowrap text-ink-soft"><FromPrice of={e} /></span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                   {formatFromPrice(a) && (
                     <p className="mt-5 font-display text-2xl text-ink">
                       <FromPrice of={a} />{" "}
@@ -251,6 +278,7 @@ function ArtworkPage() {
                   >
                     Buy this {noun} <span>→</span>
                   </a>
+                  <DispatchNote className="mt-3 text-center" />
                   <p className="mt-4 text-xs leading-relaxed text-ink-soft">
                     {a.price && currency !== "USD" ? `Shown in ${CURRENCY_NAMES[currency]} as a guide; the shop charges in US dollars. ` : ""}
                     {a.price ? "Final price depends on the selected size and frame. " : "Prices and sizes are shown in the shop. "}
@@ -264,7 +292,7 @@ function ArtworkPage() {
                     </Link>
                     .
                   </p>
-                  {editions.length > 0 && (
+                  {editions.length > 0 && !a.productFormat && (
                     <div className="mt-6 border-t border-ink/15 pt-5">
                       <p className="text-[0.65rem] uppercase tracking-[0.25em] text-ink-soft">
                         Also available as
@@ -327,8 +355,8 @@ function ArtworkPage() {
                                 onError={handleImageError}
                               />
                               <span className="text-sm leading-snug">
-                                <span className="block font-display text-lg text-ink group-hover:underline">{b.title}</span>
-                                <span className="text-ink-soft"><FromPrice of={b} /></span>
+                                <span className="block font-display text-lg text-ink group-hover:underline">{artworkName(b.title)}</span>
+                                <span className="text-ink-soft"><FromPrice of={b} />{formatLabel(b) && <> · {formatLabel(b)}</>}</span>
                               </span>
                             </Link>
                           </li>
@@ -465,11 +493,11 @@ function ArtworkPage() {
                           className="aspect-[4/5] w-full object-cover transition duration-700 group-hover:scale-[1.02]"
                           onError={handleImageError}
                         />
-                        <h3 className="mt-5 font-display text-2xl">{w.title}</h3>
+                        <h3 className="mt-5 font-display text-2xl">{artworkName(w.title)}</h3>
                         <p className="mt-2 text-xs uppercase tracking-[0.2em] text-ink-soft">
                           {w.medium} · {w.place}
                         </p>
-                        {formatFromPrice(w) && <p className="mt-2 text-sm text-ink"><FromPrice of={w} /></p>}
+                        {formatFromPrice(w) && <p className="mt-2 text-sm text-ink"><FromPrice of={w} />{formatLabel(w) && <span className="text-ink-soft"> · {formatLabel(w)}</span>}</p>}
                       </Link>
                     </li>
                   ))}

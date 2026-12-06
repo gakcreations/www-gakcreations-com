@@ -7,6 +7,7 @@ import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { Button } from "@/components/ui/button";
 import { artworks, formatFromPrice, getArtwork } from "@/data/artworks";
 import { getShopUrl, trackPrintifyClick } from "@/lib/analytics";
+import { artworkName, formatLabel } from "@/lib/artwork-display";
 import { FromPrice, useCollectorPreferences } from "@/components/CollectorPreferences";
 import { CURRENCY_NAMES } from "@/lib/collector-preferences";
 import { canonical } from "@/lib/seo";
@@ -89,8 +90,8 @@ function PrintQuiz() {
                   <Link to="/artwork/$slug" params={{ slug: work.slug }}>
                     <ResponsiveImage src={work.image} alt={work.alt} sizes="(max-width: 768px) 90vw, 340px" className="aspect-square w-full bg-paper-warm object-contain" />
                   </Link>
-                  <h3 className="mt-5 font-display text-2xl leading-tight"><Link to="/artwork/$slug" params={{ slug: work.slug }}>{work.title}</Link></h3>
-                  <p className="mt-3 text-sm font-medium"><FromPrice of={work} /></p>
+                  <h3 className="mt-5 font-display text-2xl leading-tight"><Link to="/artwork/$slug" params={{ slug: work.slug }}>{artworkName(work.title)}</Link></h3>
+                  <p className="mt-3 text-sm font-medium"><FromPrice of={work} />{formatLabel(work) && <span className="text-ink-soft"> · {formatLabel(work)}</span>}</p>
                   <p className="mt-3 text-sm leading-relaxed text-ink-soft">{work.description}</p>
                   {work.shippingNote && <p className="mt-3 text-sm text-ink-soft">{work.shippingNote}</p>}
                   <div className="mt-5 flex flex-wrap gap-3">
@@ -132,7 +133,7 @@ function PrintQuiz() {
           </section>
         )}
         {!result && <div className="mt-16 grid grid-cols-3 gap-3 border-t border-rule pt-8 md:gap-6" aria-label="From the collection">
-          {featured.map((work) => <figure key={work.slug}><ResponsiveImage src={work.image} alt={work.alt} sizes="(max-width: 768px) 28vw, 330px" className="aspect-square w-full bg-paper-warm object-contain" /><figcaption className="mt-3 text-sm leading-snug text-ink-soft">{work.title}</figcaption></figure>)}
+          {featured.map((work) => <figure key={work.slug}><ResponsiveImage src={work.image} alt={work.alt} sizes="(max-width: 768px) 28vw, 330px" className="aspect-square w-full bg-paper-warm object-contain" /><figcaption className="mt-3 text-sm leading-snug text-ink-soft">{artworkName(work.title)}</figcaption></figure>)}
         </div>}
       </main>
       <SiteFooter />

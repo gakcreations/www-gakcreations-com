@@ -1,6 +1,7 @@
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter, handleImageError } from "@/components/SiteChrome";
+import { artworkName, formatLabel } from "@/lib/artwork-display";
 import { FromPrice } from "@/components/CollectorPreferences";
 import type { Collection } from "@/data/collections";
 import { collections, getCollection } from "@/data/collections";
@@ -254,9 +255,9 @@ function CollectionPage() {
                           onError={handleImageError}
                         />
                       </div>
-                      <h3 className="mt-4 font-display text-lg leading-snug md:text-xl">{p.title}</h3>
+                      <h3 className="mt-4 font-display text-lg leading-snug md:text-xl">{artworkName(p.title)}</h3>
                       <p className="mt-1 text-xs uppercase tracking-[0.18em] text-ink-soft">
-                        <FromPrice of={p} />
+                        <FromPrice of={p} />{formatLabel(p) && <> · {formatLabel(p)}</>}
                       </p>
                     </Link>
                   </li>
