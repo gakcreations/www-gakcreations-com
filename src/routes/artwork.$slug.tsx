@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { ResponsiveImage, handleImageError } from "@/components/ResponsiveImage";
+import { ArtworkViewer } from "@/components/RoomView";
 import { StudioListSection } from "@/components/StudioListForm";
 
 import { FromPrice, useCollectorPreferences, useSizeLabel } from "@/components/CollectorPreferences";
@@ -173,7 +174,9 @@ function ArtworkPage() {
         <article>
           <section className="border-b border-ink/15">
             <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 py-14 md:grid-cols-12 md:px-12 md:py-20">
-              <figure className="md:col-span-7">
+              <div className="md:col-span-7">
+              <ArtworkViewer key={a.slug} artwork={a} editions={editions}>
+              <figure>
                 <ResponsiveImage
                   src={a.image}
                   alt={a.alt}
@@ -188,6 +191,8 @@ function ArtworkPage() {
                   {a.title} · {a.medium} · {a.place}
                 </figcaption>
               </figure>
+              </ArtworkViewer>
+              </div>
 
               <div className="md:col-span-5">
                 <p className="eyebrow">{a.year}</p>

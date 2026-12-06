@@ -47,6 +47,19 @@
   --ink-soft: oklch(0.28 0 0);           /* #2d2d2d */
   --rule: oklch(0.15 0 0 / 0.12);
 
+  /* "View in a Room" scene */
+  --room-wall: oklch(0.955 0.012 82);
+  --room-wall-light: oklch(0.985 0.008 85);
+  --room-floor: oklch(0.80 0.035 72);
+  --room-skirting: oklch(0.925 0.012 82);
+  --room-sideboard: oklch(0.70 0.055 68);
+  --room-sideboard-shade: oklch(0.58 0.055 62);
+  --room-object: oklch(0.42 0.02 60);
+  --room-shadow: oklch(0.25 0.02 60 / 0.28);
+  --frame-black: oklch(0.2 0 0);
+  --frame-white: oklch(0.985 0.003 90);
+  --frame-walnut: oklch(0.42 0.06 55);
+
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper);
