@@ -3,6 +3,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { ResponsiveImage, handleImageError } from "@/components/ResponsiveImage";
 import { artworks, formatFromPrice } from "@/data/artworks";
+import { FromPrice } from "@/components/CollectorPreferences";
 import { collections } from "@/data/collections";
 import { FORMAT_FILTERS, filterArtworks, type ArtworkFilters, type FormatFilter } from "@/lib/artwork-search";
 import {
@@ -268,7 +269,7 @@ function ArtworkIndex() {
                       </p>
                       <p className="mt-4 text-sm leading-relaxed text-ink-soft">{a.description}</p>
                       <p className="mt-4 text-sm text-ink">
-                        {formatFromPrice(a) ?? "Not in the shop yet · ask about a print"}
+                        {formatFromPrice(a) ? <FromPrice of={a} /> : "Not in the shop yet · ask about a print"}
                         {a.productFormat && <span className="text-ink-soft"> · {a.productFormat}</span>}
                       </p>
                     </div>

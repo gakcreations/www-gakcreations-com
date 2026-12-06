@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { collections } from "@/data/collections";
 import { artworks, formatFromPrice, homepageFeaturedArtworks } from "@/data/artworks";
 import { getShopUrl, trackPrintifyClick } from "@/lib/analytics";
+import { FromPrice } from "@/components/CollectorPreferences";
 import { journal } from "@/data/journal";
 import {
   SHOP_URL,
@@ -431,7 +432,7 @@ function FeaturedWorks() {
                     {art.medium} · {art.place}
                   </p>
                   <p className="mt-4 text-sm leading-relaxed text-ink-soft">{art.description}</p>
-                  {fromPrice && <p className="mt-4 font-display text-xl text-ink">{fromPrice}</p>}
+                  {fromPrice && <p className="mt-4 font-display text-xl text-ink"><FromPrice of={art} /></p>}
                   <div className="mt-6 flex flex-wrap gap-4">
                     <a
                       href={getShopUrl(art.slug, art.productPath)}
@@ -496,7 +497,7 @@ function NewArtworks() {
                 <p className="mt-2 text-[0.65rem] uppercase tracking-[0.2em] text-ink-soft">
                   {a.medium} · {a.place}
                 </p>
-                {formatFromPrice(a) && <p className="mt-2 text-sm text-ink">{formatFromPrice(a)}</p>}
+                {formatFromPrice(a) && <p className="mt-2 text-sm text-ink"><FromPrice of={a} /></p>}
               </Link>
             </li>
           ))}

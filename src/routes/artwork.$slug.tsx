@@ -3,6 +3,8 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { ResponsiveImage, handleImageError } from "@/components/ResponsiveImage";
 import { StudioListSection } from "@/components/StudioListForm";
 
+import { FromPrice, useCollectorPreferences, useSizeLabel } from "@/components/CollectorPreferences";
+import { CURRENCY_NAMES } from "@/lib/collector-preferences";
 import { getArtwork, getArtwork as findArtwork, artworks, buyableArtworks, formatFromPrice, otherEditions } from "@/data/artworks";
 import type { Artwork } from "@/data/artworks";
 import { collections } from "@/data/collections";
@@ -122,11 +124,13 @@ function ArtworkPage() {
     .filter(Boolean) as Artwork[];
   const isListed = Boolean(a.productPath);
   const editions = otherEditions(a);
+  const { unit, currency } = useCollectorPreferences();
+  const sizeLabel = useSizeLabel();
   const sizes = a.listingSizes ?? [];
   const sizeSummary =
     sizes.length > 1
-      ? `${sizes.length} sizes, ${sizes[0]} to ${sizes[sizes.length - 1]}`
-      : sizes[0];
+      ? `${sizes.length} sizes, ${sizeLabel(sizes[0] ?? "")} to ${sizeLabel(sizes[sizes.length - 1] ?? "")}`
+      : sizes[0] && sizeLabel(sizes[0]);
   // For drawings without a shop listing, offer prints from the same
   // collections that can be bought today.
   // Shop editions of this same drawing come first.
@@ -227,7 +231,7 @@ function ArtworkPage() {
                   </ul>
                   {formatFromPrice(a) && (
                     <p className="mt-5 font-display text-2xl text-ink">
-                      {formatFromPrice(a)}{" "}
+                      <FromPrice of={a} />{" "}
                       <span className="font-body text-xs uppercase tracking-[0.2em] text-ink-soft">
                         · In stock
                       </span>
@@ -243,6 +247,7 @@ function ArtworkPage() {
                     Buy this {noun} <span>→</span>
                   </a>
                   <p className="mt-4 text-xs leading-relaxed text-ink-soft">
+                    {a.price && currency !== "USD" ? `Shown in ${CURRENCY_NAMES[currency]} as a guide; the shop charges in US dollars. ` : ""}
                     {a.price ? "Final price depends on the selected size and frame. " : "Prices and sizes are shown in the shop. "}
                     See{" "}
                     <Link to="/shipping-policy" className="underline hover:text-ink">
@@ -268,7 +273,7 @@ function ArtworkPage() {
                               className="flex items-baseline justify-between gap-4 underline-offset-4 hover:underline"
                             >
                               <span>{e.productFormat ?? e.title}</span>
-                              <span className="whitespace-nowrap text-ink-soft">{formatFromPrice(e)}</span>
+                              <span className="whitespace-nowrap text-ink-soft"><FromPrice of={e} /></span>
                             </Link>
                           </li>
                         ))}
@@ -318,7 +323,7 @@ function ArtworkPage() {
                               />
                               <span className="text-sm leading-snug">
                                 <span className="block font-display text-lg text-ink group-hover:underline">{b.title}</span>
-                                <span className="text-ink-soft">{formatFromPrice(b)}</span>
+                                <span className="text-ink-soft"><FromPrice of={b} /></span>
                               </span>
                             </Link>
                           </li>
@@ -405,11 +410,11 @@ function ArtworkPage() {
                       <ul className="mt-4 flex flex-wrap gap-2 text-sm">
                         {sizes.map((size) => (
                           <li key={size} className="border border-ink/20 px-3 py-1">
-                            {size}
+                            {sizeLabel(size)}
                           </li>
                         ))}
                       </ul>
-                      <p className="mt-4 text-xs text-ink-soft">Width × height in inches. Prices vary by size.</p>
+                      <p className="mt-4 text-xs text-ink-soft">{unit === "cm" ? "Width × height in centimetres, rounded from the shop’s inch sizes." : "Width × height in inches."} Prices vary by size.</p>
                     </div>
                   )}
                 </div>
@@ -459,7 +464,7 @@ function ArtworkPage() {
                         <p className="mt-2 text-xs uppercase tracking-[0.2em] text-ink-soft">
                           {w.medium} · {w.place}
                         </p>
-                        {formatFromPrice(w) && <p className="mt-2 text-sm text-ink">{formatFromPrice(w)}</p>}
+                        {formatFromPrice(w) && <p className="mt-2 text-sm text-ink"><FromPrice of={w} /></p>}
                       </Link>
                     </li>
                   ))}

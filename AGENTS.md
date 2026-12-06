@@ -25,3 +25,5 @@
 
 - The photo studio (`/photo-studio`, `/api/studio/enhance`) is owner-only: the endpoint itself checks the bearer token and the `admin` role (`has_role`), and all reads/writes run as that user under RLS; why: each clean-up spends AI credits. Owner emails in `studio_admin_emails` get the role automatically at first sign-in.
 - Listing-photo clean-up streams from the image-edit model and saves the result to the private `listing-photos` bucket before answering; the prompt must forbid changing the artwork or adding/removing a frame; why: a listing photo that differs from the product misleads buyers.
+
+- Visitor-facing prices and print sizes on cards and artwork pages render through `FromPrice` / `useSizeLabel` (`src/components/CollectorPreferences.tsx`, helpers in `src/lib/collector-preferences.ts`); Product schema, the Merchant feed, the FAQ and `llms.txt` stay in exact US dollars and inches; why: the shop charges in USD, so other currencies are rounded-up guide figures marked "≈" and must never reach Google. Server and first client render use inches/USD; the saved or detected choice applies in an effect to avoid hydration mismatch.

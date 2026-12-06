@@ -4,6 +4,7 @@ import { ResponsiveImage, handleImageError } from "@/components/ResponsiveImage"
 import { StudioListSection } from "@/components/StudioListForm";
 import type { BuyerGuide as BuyerGuideData } from "@/data/guides";
 import { artworksInCollection, formatFromPrice, getArtwork } from "@/data/artworks";
+import { FromPrice } from "@/components/CollectorPreferences";
 import { getCollection } from "@/data/collections";
 import {
   seoMeta,
@@ -181,7 +182,7 @@ export function BuyerGuidePage({ guide }: { guide: BuyerGuideData }) {
                     {a!.medium} · {a!.place}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-ink-soft">{a!.description}</p>
-                  {formatFromPrice(a!) && <p className="mt-3 font-display text-lg text-ink">{formatFromPrice(a!)}</p>}
+                  {formatFromPrice(a!) && <p className="mt-3 font-display text-lg text-ink"><FromPrice of={a!} /></p>}
                 </li>
               ))}
             </ul>

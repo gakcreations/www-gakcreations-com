@@ -2,12 +2,19 @@ import { Link } from "@tanstack/react-router";
 import { SHOP_URL, LOGO_PATH, CONTACT_EMAIL, PINTEREST_URL } from "@/lib/seo";
 import { collections } from "@/data/collections";
 import { ResponsiveImage, handleImageError } from "@/components/ResponsiveImage";
+import { CollectorPreferencesSwitcher } from "@/components/CollectorPreferences";
 
 export { handleImageError };
 
 export function SiteHeader() {
   return (
     <header className="border-b border-ink/15">
+      {/* Fixed-height strip, so the switcher never wraps the nav row below. */}
+      <div className="border-b border-ink/10">
+        <div className="mx-auto flex h-9 max-w-[1400px] items-center justify-end px-6 md:px-12">
+          <CollectorPreferencesSwitcher />
+        </div>
+      </div>
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-6 py-5 md:px-12">
         <Link to="/" className="flex items-center gap-3" aria-label="GAK Creations — home">
           <ResponsiveImage

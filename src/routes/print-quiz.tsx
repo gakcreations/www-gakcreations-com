@@ -7,6 +7,8 @@ import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { Button } from "@/components/ui/button";
 import { artworks, formatFromPrice, getArtwork } from "@/data/artworks";
 import { getShopUrl, trackPrintifyClick } from "@/lib/analytics";
+import { FromPrice, useCollectorPreferences } from "@/components/CollectorPreferences";
+import { CURRENCY_NAMES } from "@/lib/collector-preferences";
 import { canonical } from "@/lib/seo";
 import { rooms, styles, budgets, type QuizAnswers } from "@/lib/print-quiz";
 import { getPrintRecommendations } from "@/lib/print-quiz.functions";
@@ -27,6 +29,7 @@ export const Route = createFileRoute("/print-quiz")({
 });
 
 function PrintQuiz() {
+  const { currency } = useCollectorPreferences();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<QuizAnswers>>({});
   const [loading, setLoading] = useState(false);
@@ -79,7 +82,7 @@ function PrintQuiz() {
         {result ? (
           <section className="mt-8" aria-label="Recommended prints">
             <h2 ref={heading} tabIndex={-1} className="text-xl outline-none">{answers.room} · {answers.style} · {budgetLabels[answers.budget ?? "any"]}</h2>
-            <p className="mt-3 text-sm text-ink-soft">Starting prices in USD. Size, frame, shipping and taxes can change the final total.</p>
+            <p className="mt-3 text-sm text-ink-soft">{currency === "USD" ? "Starting prices in USD." : `Starting prices shown in ${CURRENCY_NAMES[currency]} as a guide; the shop charges in US dollars.`} Size, frame, shipping and taxes can change the final total.</p>
             <div className="mt-8 grid gap-8 md:grid-cols-3">
               {matches.map((work) => (
                 <article key={work.slug} className="min-w-0">
@@ -87,7 +90,7 @@ function PrintQuiz() {
                     <ResponsiveImage src={work.image} alt={work.alt} sizes="(max-width: 768px) 90vw, 340px" className="aspect-square w-full bg-paper-warm object-contain" />
                   </Link>
                   <h3 className="mt-5 font-display text-2xl leading-tight"><Link to="/artwork/$slug" params={{ slug: work.slug }}>{work.title}</Link></h3>
-                  <p className="mt-3 text-sm font-medium">{formatFromPrice(work)}</p>
+                  <p className="mt-3 text-sm font-medium"><FromPrice of={work} /></p>
                   <p className="mt-3 text-sm leading-relaxed text-ink-soft">{work.description}</p>
                   {work.shippingNote && <p className="mt-3 text-sm text-ink-soft">{work.shippingNote}</p>}
                   <div className="mt-5 flex flex-wrap gap-3">

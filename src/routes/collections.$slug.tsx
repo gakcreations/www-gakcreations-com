@@ -1,6 +1,7 @@
 import { ResponsiveImage } from "@/components/ResponsiveImage";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter, handleImageError } from "@/components/SiteChrome";
+import { FromPrice } from "@/components/CollectorPreferences";
 import type { Collection } from "@/data/collections";
 import { collections, getCollection } from "@/data/collections";
 import { journal } from "@/data/journal";
@@ -255,7 +256,7 @@ function CollectionPage() {
                       </div>
                       <h3 className="mt-4 font-display text-lg leading-snug md:text-xl">{p.title}</h3>
                       <p className="mt-1 text-xs uppercase tracking-[0.18em] text-ink-soft">
-                        {formatFromPrice(p)}
+                        <FromPrice of={p} />
                       </p>
                     </Link>
                   </li>
