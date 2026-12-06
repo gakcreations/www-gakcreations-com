@@ -54,11 +54,11 @@ const HOME_FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "Are the prints made to order?",
-    a: "Yes. Every fine art print at GAK Creations is made to order via our Printify partner network, dispatched from the production facility nearest you. Production typically takes two to seven business days, with delivery in four to twenty business days depending on your location.",
+    a: "Yes. GAK Creations prints are made to order through our Printify partner network. Production and delivery estimates are available in our shipping policy; delivery time depends on your destination.",
   },
   {
     q: "Do you ship internationally?",
-    a: "Yes — GAK Creations ships worldwide. Prints are produced and dispatched from facilities in Europe, North America, and Australia to keep transit times short and reduce carbon footprint.",
+    a: "Yes — GAK Creations ships worldwide through our Printify partner network. See our shipping policy for delivery estimates for your destination.",
   },
   {
     q: "What paper and print quality do you use?",
@@ -307,18 +307,17 @@ function Narrative() {
             <h3 className="font-display text-2xl text-ink md:text-3xl">Inspirations and places</h3>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-ink-soft md:text-[1.05rem]">
               <p>
-                The archive is organised around seven recurring territories: <Link to="/collections/$slug" params={{ slug: "architecture" }} className="underline underline-offset-4">architecture</Link>,{" "}
-                <Link to="/collections/$slug" params={{ slug: "coastal" }} className="underline underline-offset-4">coastal artwork</Link>,{" "}
-                <Link to="/collections/$slug" params={{ slug: "travel" }} className="underline underline-offset-4">travel collages</Link>,{" "}
-                <Link to="/collections/$slug" params={{ slug: "fuerteventura" }} className="underline underline-offset-4">Fuerteventura landscapes</Link>,{" "}
-                <Link to="/collections/$slug" params={{ slug: "gaudi-and-modern-landmarks" }} className="underline underline-offset-4">Gaudí and modern landmarks</Link>,{" "}
-                <Link to="/collections/$slug" params={{ slug: "nature" }} className="underline underline-offset-4">nature studies</Link>, and{" "}
-                <Link to="/collections/$slug" params={{ slug: "bahamas" }} className="underline underline-offset-4">the Bahamas</Link>. Together they trace a consistent interest in places where form and weather meet — Romanesque façades in France, Atlantic harbours, Barcelona curves, and the older volcanic ground of the Canary Islands.
+                Six core collections give the archive its rhythm: <Link to="/collections/$slug" params={{ slug: "architecture" }} className="underline underline-offset-4">Architecture</Link>,{" "}
+                <Link to="/collections/$slug" params={{ slug: "coastal" }} className="underline underline-offset-4">Coastal</Link>,{" "}
+                <Link to="/collections/$slug" params={{ slug: "travel" }} className="underline underline-offset-4">Travel Collages</Link>,{" "}
+                <Link to="/collections/$slug" params={{ slug: "fuerteventura" }} className="underline underline-offset-4">Fuerteventura</Link>,{" "}
+                <Link to="/collections/$slug" params={{ slug: "gaudi-and-modern-landmarks" }} className="underline underline-offset-4">Gaudí & Modern Landmarks</Link>, and{" "}
+                <Link to="/collections/$slug" params={{ slug: "nature" }} className="underline underline-offset-4">Nature & Landscape</Link>. From Romanesque façades and Atlantic harbours to layered travel memories, Barcelona curves and volcanic island landscapes, each offers a different way of looking at place.
               </p>
               <p>
-                These inspirations keep the work varied without losing coherence. Whether the subject is
-                a church front or a shoreline, the page is still asking the same question: what is the
-                quiet geometry that makes this place itself?
+                Buildings, shorelines, journeys and natural forms are connected by Gerald Allen Knowles's
+                eye for structure, light and atmosphere. Together, the collections turn observations
+                gathered along the way into artwork with a lasting sense of place.
               </p>
             </div>
           </article>
@@ -326,15 +325,17 @@ function Narrative() {
             <h3 className="font-display text-2xl text-ink md:text-3xl">Why collectors choose GAK Creations</h3>
             <div className="mt-4 space-y-4 text-base leading-relaxed text-ink-soft md:text-[1.05rem]">
               <p>
-                Collectors come here for contemporary wall art with substance behind it. The prints are
-                not generic decor; they are edited from a real sketchbook practice and offered as
-                made-to-order reproductions through the GAK Creations shop. That makes them suitable
-                for design-led homes, studios, hospitality spaces, and offices where artwork needs to
-                reward a closer look.
+                Every GAK Creations print carries the character of Gerald Allen Knowles's original
+                sketchbook practice: observed proportions, expressive ink lines, washes of colour and
+                layered collage. These are reproductions of an architect and artist's own studies,
+                shaped by time spent looking closely rather than by passing trends — pieces that
+                reward a closer look in a home, studio or workspace.
               </p>
               <p>
-                If you are new to the archive, start with the <Link to="/collections" className="underline underline-offset-4">collections overview</Link> for the full catalogue, then visit the{" "}
-                <Link to="/journal" className="underline underline-offset-4">studio journal</Link> for essays on drawing buildings, painting Atlantic light, and turning travel notes into finished pieces. When you are ready to buy, the prints are made to order and shipped worldwide through Printify.
+                Prints are made to order through Printify's global printing partner network and shipped
+                worldwide, with materials, formats and sizes specified on each listing. Explore the{" "}
+                <Link to="/collections" className="underline underline-offset-4">collections overview</Link> to find a subject that speaks to you, or visit the{" "}
+                <Link to="/journal" className="underline underline-offset-4">studio journal</Link> to follow the drawings and journeys behind the work.
               </p>
             </div>
           </article>
@@ -660,8 +661,9 @@ function Shop() {
           <span className="italic font-light">home with you.</span>
         </h2>
         <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-ink-soft">
-          The full archive of drawings and collages is published as fine art prints on our
-          print-on-demand storefront. Made to order. Shipped worldwide.
+          Find a drawing, coastal scene or travel collage that brings a meaningful place into your
+          everyday life. Explore GAK Creations prints by Gerald Allen Knowles, made to order and
+          shipped worldwide.
         </p>
         <a
           href={SHOP_URL}
@@ -672,7 +674,6 @@ function Shop() {
           Enter the shop
           <span>→</span>
         </a>
-        <p className="mt-6 text-xs uppercase tracking-[0.2em] text-ink-soft">artprints.gakcreations.com</p>
       </div>
     </section>
   );

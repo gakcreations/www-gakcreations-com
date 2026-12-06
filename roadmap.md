@@ -36,3 +36,7 @@ Blocked on owner (outside the site):
 - [x] Private owner page to upload listing photos; AI Gateway cleans background and lighting in three showroom looks; results saved and downloadable (owner confirmed: download).
 - [x] Pick pictures already on the website instead of uploading them again.
 - [x] Give the owner's chosen Google account access; owner access is assigned on first verified sign-in.
+
+# Homepage editorial refresh (2026-12-06)
+- [x] Refresh the six-collection introduction, sketchbook and worldwide printing copy, and storefront banner; remove the address beneath its button without changing styling.
+- [x] Verify the updated homepage and storefront link at desktop and phone sizes; no page errors or horizontal overflow.
