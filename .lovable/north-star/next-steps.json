@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "run_id": "01a275e1-5c66-7037-b07a-4ba75e9580dd",
+  "refreshed_at": "2026-12-14T18:49:04.081286086Z",
+  "nudged_at": "2026-12-14T18:43:37.186Z",
+  "period": "7 to 14 December 2026",
+  "window": {
+    "from": "2026-12-07",
+    "to": "2026-12-14",
+    "visits": 119
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "redirect-old-shop-links",
+      "lane": "drop-off",
+      "title": "Send old shop links to the matching print",
+      "status": "open",
+      "why": "55 of 119 visits arrived on an old shop link from the previous site and saw only a page-not-found message.",
+      "problem": "Visitors from old shop links land on a dead end, not a print",
+      "cause": "Links to the previous site's product and featured pages now open a bare \"Page not found\" screen, so visitors never see the print they came for.",
+      "kind": "change",
+      "cta": "Match old links to prints",
+      "change": "Open the same print's page for each old link, else related prints, so visitors can buy",
+      "message": "55 of 119 visits this week arrived on an old shop link from my previous site (old product, featured and Spanish product pages) and only saw \"Page not found\". Please send each old link to the page of the same print when it is still for sale, and otherwise show an honest page saying the item is no longer available with related prints that can be bought. Ask me before matching any link you are not sure about. This is step redirect-old-shop-links in .lovable/north-star/next-steps.json.",
+      "split": [
+        {
+          "label": "All visits",
+          "reached": 119,
+          "went_on": 64
+        }
+      ],
+      "journey_step": "Arrived at the site",
+      "context": "Visits 2026-12-07 to 2026-12-14: 119, none flagged as bots, no automated bursts found (0 visits left out). 55 visits landed on old addresses from the previous site (product pages, featured pages, Spanish-language product pages) that no current page handles, so they show the generic not-found page with only a Go home button. Only 1 of 119 visits opened a second page. 114 of 119 visits had no referrer. The marketing plan lists this as its first open action, awaiting the owner's approval: match only verified current products, and where a product no longer exists show an unavailable-product page with related available prints rather than a mislabelled replacement."
+    },
+    {
+      "id": "submit-merchant-center-feed",
+      "lane": "reach",
+      "title": "List the prints for free in Google Shopping",
+      "status": "open",
+      "why": "1 of 119 visits came from Google.",
+      "problem": "Art buyers searching Google Shopping can't find the prints yet",
+      "cause": "The shop's product list is ready on the site but is not listed in Google's free shopping results.",
+      "kind": "change",
+      "cta": "Submit prints to Google",
+      "change": "Submit the site's product list in Google Merchant Center, so shoppers see prints with prices",
+      "message": "Only 1 of 119 visits this week came from Google. Please walk me step by step through submitting my site's product list to Google Merchant Center for free shopping listings, using my own Google account, and check the list is accepted. This is step submit-merchant-center-feed in .lovable/north-star/next-steps.json.",
+      "context": "Visits 2026-12-07 to 2026-12-14: 119 (0 automated left out); The app already serves a product feed (merchant-feed.xml route); the marketing plan records it as live with 199 products, with submission and approval still to do and needing the owner's Google account. Use the marketing skill for the outreach guidance."
+    },
+    {
+      "id": "paper-close-up-photos",
+      "lane": "polish",
+      "title": "Show close-up photos of the print paper on print pages",
+      "status": "open",
+      "problem": "Buyers can't see the print quality before buying",
+      "cause": "Print pages describe the paper in words only, with no close-up photo of a finished print.",
+      "kind": "feature",
+      "cta": "Add paper close-up photos",
+      "change": "Add a close-up photo of a finished print beside the Buy button, so buyers can judge the quality",
+      "message": "Please add close-up photos of a finished print (paper texture, colour, frame corner) to my print pages, next to the Buy this print button. Ask me to upload the photos first. This is step paper-close-up-photos in .lovable/north-star/next-steps.json.",
+      "context": "34 of 119 visits (2026-12-07 to 2026-12-14, 0 automated left out) opened a print page. Few taps were recorded on the whole site (3 in the week), so how many tapped Buy cannot be read. The marketing research notes buyers doubt made-to-order print quality; the buy box lists material, sizes and delivery as text only. Purchases happen on the Printify shop, which the app cannot see."
+    }
+  ]
+}
